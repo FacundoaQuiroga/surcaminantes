@@ -1,0 +1,3 @@
+<template>
+<section class="guide-section story-reveal"><span class="eyebrow">LA DIFERENCIA ESTÁ EN EL CAMINO</span><h2>No es solo <em>llegar.</em></h2><p>Nuestra propuesta combina caminatas y conocimiento del territorio. También estamos desarrollando experiencias patagónicas con relatos, fotografía y encuentros locales, según el itinerario de cada salida.</p><div class="guide-note">¿Vienes por el rafting? El río es una de las razones para conocer Futaleufú, pero Sur Caminantes no comercializa rafting. Aquí puedes explorar nuestras caminatas antes o después de tu aventura en el río.</div><a class="guide-button" href="/#contacto">PREGUNTAR POR DISPONIBILIDAD ↗</a></section>
+</template>

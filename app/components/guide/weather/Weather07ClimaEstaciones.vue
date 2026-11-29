@@ -1,0 +1,3 @@
+<template>
+<section class="guide-section story-reveal" id="clima-estaciones"><span class="eyebrow">CUÁNDO VIAJAR</span><h2>Clima según <em>la temporada.</em></h2><p><strong>Verano:</strong> puede haber días agradables para caminar, pero el sol, el viento, la lluvia y las noches frescas hacen útiles las tres capas. <strong>Otoño y primavera:</strong> piensa en mañanas frías, cambios de tiempo y mayor necesidad de abrigo. <strong>Invierno:</strong> revisa cuidadosamente condiciones de caminos, nieve o hielo y posibilidades reales de cada ruta.</p><p>Antes de una salida, revisa la información meteorológica y conversa con el equipo sobre tu itinerario.</p></section>
+</template>

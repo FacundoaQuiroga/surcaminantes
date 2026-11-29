@@ -1,0 +1,1 @@
+(function(){const menu=document.getElementById('menu'),head=document.getElementById('header');if(!menu||!head)return;const close=()=>{head.classList.remove('is-open');menu.setAttribute('aria-expanded','false')};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!head.contains(e.target))close()})})();
