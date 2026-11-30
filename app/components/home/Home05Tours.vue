@@ -2,7 +2,7 @@
 <section aria-labelledby="tours-title" class="sec idx" id="tours">
 <span class="k g">02 — Experiencias y recorridos</span>
 <div class="section-head"><h2 class="slab-title" id="tours-title">Elige tu<br/><em>experiencia</em></h2>
-<p>Elegí cómo querés descubrir Futaleufú: senderos, naturaleza, calma o historias locales. Te ayudamos a encontrar tu experiencia.</p></div>
+<p>Elige cómo quieres descubrir Futaleufú: senderos, naturaleza, calma o historias locales. Te ayudamos a encontrar tu experiencia.</p></div>
 <div aria-label="Categorías de experiencias" class="category-grid">
 <button aria-pressed="true" class="category-tile is-active" data-category="huellas" type="button"><span class="cat-bg" style="background-image:url('assets/images/user/forest-path.webp')"></span><span class="num">01 / CAMINATAS</span><span><strong>HUELLAS</strong><small>Caminatas del pueblo, rutas rurales y recorridos de mayor exigencia.</small><span class="cat-cta">EXPLORAR RUTAS ↗</span></span></button>
 <button aria-pressed="false" class="category-tile" data-category="nocturna" type="button"><span class="cat-bg" style="background-image:url('assets/images/user/owl.webp')"></span><span class="num">02 / OTRA PERSPECTIVA</span><span><strong>NOCTURNA</strong><small>Caminatas al anochecer, historias, estrellas y aves nocturnas.</small><span class="cat-cta">EXPLORAR NOCHES ↗</span></span></button>
