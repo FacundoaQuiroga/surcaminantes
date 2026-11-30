@@ -40,7 +40,7 @@ const TOURS = [
  tour('isla','Jornada en La Isla','patagonia','EXPERIENCIA PATAGÓNICA','$250.000*','Propuesta de encuentro con anfitriones locales y gastronomía, sujeta a la logística del traslado.','rio-azul.jpg','Etapa posterior')
 ];
 const DESCRIPTIONS = {
- huellas:'Desde paseos tranquilos hasta senderos de montaña. Elegí según tu ritmo.',
+ huellas:'Desde paseos tranquilos hasta senderos de montaña. Elige según tu ritmo.',
  nocturna:'Propuestas para ver Futaleufú de noche: estrellas, relatos, entorno y aves nocturnas.',
  mindfulness:'Experiencias pausadas para observar, escuchar y encontrar momentos de tranquilidad en la naturaleza.',
  patagonia:'Jornadas con paisajes, pobladores, gastronomía y saberes locales.',
