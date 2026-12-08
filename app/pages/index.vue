@@ -72,8 +72,8 @@ useHead({
 useLegacyScripts([
   "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js",
   "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js",
-  "/legacy/index-01.js",
   "/assets/js/site-config.js",
+  "/legacy/index-01.js",
   "/legacy/index-02.js",
   "/legacy/index-03.js",
   "/legacy/index-04.js",
