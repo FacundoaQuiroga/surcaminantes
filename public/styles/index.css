@@ -1074,3 +1074,58 @@ body{overflow-x:clip}
 
 /* Marcha blanca: tres categorías reales según la planilla */
 @media (min-width: 761px){.idx .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+/* V27.4 · Fichas compactas y ventana de detalles de marcha blanca */
+.route-card.route-card--compact{
+ min-height:174px;grid-template-columns:132px minmax(0,1fr);align-items:stretch
+}
+.route-card--compact .route-copy{justify-content:center;gap:8px;padding:18px 20px}
+.route-card--compact .route-copy h3{font-size:clamp(22px,2vw,32px)}
+.route-card--compact .route-teaser{display:block!important;font-size:12px;line-height:1.5;color:#cbbca6;max-width:44ch;overflow:visible;-webkit-line-clamp:unset}
+.route-card--compact .route-status{font-size:11px;color:#f1dbad}
+.route-open{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;max-width:280px;padding:9px 0 0;background:transparent;border:0;color:#e5a519;cursor:pointer;font-family:var(--b);font-size:10px;font-weight:800;letter-spacing:.09em;text-align:left}
+.route-open-arrow{display:grid;place-items:center;width:36px;height:36px;border:1px solid currentColor;border-radius:50%;font-size:20px;transition:transform .2s,background .2s}
+.route-open:hover .route-open-arrow,.route-open:focus-visible .route-open-arrow{transform:translate(2px,-2px);background:#e5a519;color:#321909}
+.tour-dialog{position:fixed;inset:0;margin:auto;width:min(860px,calc(100vw - 28px));max-width:860px;max-height:min(90vh,900px);max-height:min(90dvh,900px);padding:0;overflow-y:auto;border:1px solid #d58a3e;border-radius:18px;background:#efe3af;color:#3d1e07;box-shadow:0 30px 100px #000b;z-index:210}
+.tour-dialog::backdrop{background:rgba(12,9,6,.78);backdrop-filter:blur(9px)}
+.tour-dialog-panel{padding:clamp(22px,4vw,48px)}
+.tour-dialog-close{position:sticky;float:right;top:12px;z-index:2;border:1px solid #3d1e0750;border-radius:50%;background:#efe3af;color:#3d1e07;width:40px;height:40px;cursor:pointer}
+.tour-dialog-overline{font-size:11px;font-weight:800;letter-spacing:.18em;color:#9b1315;margin-bottom:18px}
+.tour-dialog h3{font:400 clamp(36px,5.4vw,68px)/1.03 var(--d);text-transform:uppercase;max-width:680px;padding-right:35px}
+.tour-dialog-lead{font-size:clamp(14px,1.6vw,17px);line-height:1.65;max-width:70ch;margin-top:18px}
+.tour-dialog-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:26px 0}
+.tour-dialog-facts>div{border:1px solid #3d1e0726;background:#fff9e6;padding:16px;border-radius:10px}
+.tour-dialog-facts span{display:block;color:#9b4a23;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;margin-bottom:8px}
+.tour-dialog-facts strong{display:block;font-size:13px;line-height:1.5;font-weight:700}
+.tour-dialog h4{font:400 25px var(--d);text-transform:uppercase;margin:14px 0}
+.tour-dialog-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tour-dialog-gallery figure{min-width:0;background:#fff9e6;border-radius:9px;overflow:hidden}
+.tour-dialog-gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.tour-dialog-gallery figcaption{font-size:10px;line-height:1.4;padding:10px 8px}
+.tour-dialog-disclaimer{font-size:11px;line-height:1.6;color:#66442e;margin-top:14px}
+.tour-dialog-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.tour-dialog-actions button,.inquiry-actions button{padding:15px 20px;border:1px solid #9b1315;border-radius:6px;background:#9b1315;color:#fff8ed;cursor:pointer;font-family:var(--b);font-size:11px;font-weight:800;letter-spacing:.04em}
+.tour-dialog-actions button+button,.inquiry-actions button+button{background:transparent;color:#9b1315}
+.tour-dialog-actions button:disabled,.inquiry-actions button:disabled{opacity:.46;cursor:not-allowed;filter:grayscale(.6)}
+.inquiry-actions{display:flex;gap:10px;flex-wrap:wrap}
+.inquiry-actions button{max-width:100%}
+@media (max-width:760px){
+ .route-card.route-card--compact{grid-template-columns:102px minmax(0,1fr);min-height:176px}
+ .route-card--compact .route-copy{padding:14px;gap:6px}
+ .route-card--compact .route-copy h3{font-size:clamp(21px,5vw,29px)}
+ .route-card--compact .route-teaser{display:none!important}
+ .route-open{font-size:9px}
+ .route-open-arrow{width:32px;height:32px;flex-shrink:0}
+ .tour-dialog-facts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:440px){
+ .tour-dialog-facts{grid-template-columns:1fr}
+ .tour-dialog-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .tour-dialog-gallery figcaption{font-size:9px}
+ .tour-dialog-panel{padding:18px}
+ .tour-dialog h3{font-size:clamp(31px,9vw,42px)}
+ .tour-dialog-actions{flex-direction:column}
+ .tour-dialog-actions button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.route-open-arrow{transition:none}}
