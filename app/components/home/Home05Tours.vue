@@ -16,7 +16,7 @@
 </div>
 <div class="filter-intro"><p id="filterDescription">Las siete experiencias de la marcha blanca, según el calendario del Excel.</p><span id="filterCount">7 recorridos · Todas las experiencias</span></div>
 <div class="list route-grid" id="list"></div>
-<p class="note">Marcha blanca: valores por persona y fechas propuestas según la planificación de diciembre de 2026 y enero de 2027. Cada salida requiere entre 12 y 18 participantes. Fechas, cupos, tarifas finales, servicios incluidos y realización sujetos a confirmación. *Precios referenciales.</p>
+<p class="note">Marcha blanca: cupos limitados, máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación. Consulta por WhatsApp el valor y los servicios incluidos en cada experiencia.</p>
 <div class="detail"><p>¿No sabes qué ruta elegir? Podemos orientarte según el tipo de experiencia que buscas. La duración, exigencia y logística se comunicarán para cada salida confirmada.</p><a class="link-arrow" href="#contacto">CONSULTAR UNA SALIDA ↗</a></div>
 </section>
 </template>
