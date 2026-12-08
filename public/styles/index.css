@@ -333,6 +333,9 @@ html{scroll-behavior:auto}
 .route-tag{font-size:10px;letter-spacing:.16em;color:var(--gold);font-weight:800}
 .route-copy h3{font:400 clamp(24px,2.35vw,40px)/1 var(--d);text-transform:uppercase;overflow-wrap:anywhere}
 .route-copy p{font-size:12px;line-height:1.55;color:#aebeb5;max-width:430px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.route-info{display:block;font-size:12px;font-weight:800;color:#f1dbad;line-height:1.35}
+.route-status,.route-dates{display:block;font-size:10px;line-height:1.4;color:#bac9bd;letter-spacing:.02em}
+.route-dates{color:#f1dbad}
 .route-action{font-size:10px;letter-spacing:.14em;color:var(--gold);font-weight:800;margin-top:auto}
 .show-more{display:block;margin:35px auto 0;padding:17px 32px;border:1px solid var(--gold);border-radius:99px;color:var(--gold);background:transparent;font:800 11px var(--b);letter-spacing:.14em;cursor:pointer}
 .show-more[hidden]{display:none!important}.show-more:hover{background:var(--gold);color:#101714}
