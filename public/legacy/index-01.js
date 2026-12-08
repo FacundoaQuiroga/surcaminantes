@@ -1,5 +1,5 @@
 
-/* Fuentes: presentación corporativa 2026. Las tarifas son propuestas, no precios de venta confirmados. */
+/* Recorridos de marcha blanca: consultas de disponibilidad por WhatsApp. */
 const PHOTOS = {
  hero: 'assets/images/user/mountain-walkers.webp',
  c1: 'assets/images/user/forest-path.webp',
@@ -13,29 +13,26 @@ const STORY_PHOTOS = [
 ];
 const FALLBACK = { hero: PHOTOS.hero, c1: PHOTOS.c1, c2: PHOTOS.c2, c3: PHOTOS.c3 };
 // Fuente: hoja "Marcha blanca dic" de Planes Turismo Definitivo ctm(2).xlsx.
-// Fechas, precios y cupos son propuestas de marcha blanca, sujetos a confirmación.
+// Fechas y cupos sujetos a confirmación; no se muestran precios en el sitio.
 // La salida de Quila Seca está programada en el Excel para enero de 2027.
-const tour = (id,name,cat,tag,price,description,photo,stage='Marcha blanca',dates=[])=>({
- id,name,cat,tag,price,description,photo,stage,dates
+const tour = (id,name,cat,tag,description,photo,dates=[])=>({
+ id,name,cat,tag,description,photo,dates
 });
 const TOURS = [
- // MARCHA BLANCA: 3 guías por salida, mínimo 12 y máximo 18 participantes.
- tour('terror','Historias en el Cementerio','nocturna','NOCTURNA · RELATOS','$25.000*',
-  'Caminata nocturna con relatos locales. Inicio en la Plaza de Futaleufú y una pausa junto al Puente Gelvez.','valle.jpg','Marcha blanca · 12 a 18 participantes',['11 dic 2026']),
- tour('espolon','Sendero Río Espolón','pueblo','PUEBLO · SENDERO','$30.000*',
-  'Caminata por el sector del Río Espolón, desde el mirador de la población, con una comida preparada durante la jornada.','rio.jpg','Marcha blanca · 12 a 18 participantes',['12 dic 2026','25 dic 2026']),
- tour('garcia','Miradores García','rural','RURAL · MIRADORES','$70.000*',
-  'Ruta rural de miradores. Salida desde la Plaza de Futaleufú, con transporte de regreso y tortillas con acompañamientos.','montanas.jpg','Marcha blanca · 12 a 18 participantes',['13 dic 2026','20 dic 2026','27 dic 2026']),
- tour('contemplacion','Copa del Agua · Nocturna','nocturna','NOCTURNA · MIRADOR','$30.000*',
-  'Caminata nocturna desde Laguna Espejo hacia Copa del Agua, con colación y bebidas calientes.','montanas.jpg','Marcha blanca · 12 a 18 participantes',['18 dic 2026','26 dic 2026']),
- tour('bandera','Cerro de la Bandera','pueblo','PUEBLO · CERRO','$35.000*',
-  'Caminata diurna desde el sector del gimnasio escolar de Futaleufú, con vistas del valle y una colación.','laguna.jpg','Marcha blanca · 12 a 18 participantes',['19 dic 2026']),
- tour('bandera_nocturna','Cerro de la Bandera · Nocturna','nocturna','NOCTURNA · CERRO','$30.000*',
-  'Salida nocturna desde el sector del gimnasio escolar, con una propuesta de tablas y charcutería.','montanas.jpg','Marcha blanca · 12 a 18 participantes',['26 dic 2026']),
- tour('quila','Quila Seca','rural','RURAL · SENDERO','$200.000*',
-  'Ruta rural de mayor intensidad. Punto de encuentro propuesto en Plaza de Futaleufú, Oficina de Turismo.','montanas.jpg','Marcha blanca · 12 a 18 participantes',['1 ene 2027']),
-
-
+ tour('terror','Historias en el Cementerio','nocturna','NOCTURNA · RELATOS',
+  'Caminata nocturna con relatos locales. Inicio en la Plaza de Futaleufú y una pausa junto al Puente Gelvez.','valle.jpg',['11 dic 2026']),
+ tour('espolon','Sendero Río Espolón','pueblo','PUEBLO · SENDERO',
+  'Caminata por el sector del Río Espolón, desde el mirador de la población, con una comida preparada durante la jornada.','rio.jpg',['12 dic 2026','25 dic 2026']),
+ tour('garcia','Miradores García','rural','RURAL · MIRADORES',
+  'Ruta rural de miradores. Salida desde la Plaza de Futaleufú, con transporte de regreso y tortillas con acompañamientos.','montanas.jpg',['13 dic 2026','20 dic 2026','27 dic 2026']),
+ tour('contemplacion','Copa del Agua · Nocturna','nocturna','NOCTURNA · MIRADOR',
+  'Caminata nocturna desde Laguna Espejo hacia Copa del Agua, con colación y bebidas calientes.','montanas.jpg',['18 dic 2026','26 dic 2026']),
+ tour('bandera','Cerro de la Bandera','pueblo','PUEBLO · CERRO',
+  'Caminata diurna desde el sector del gimnasio escolar de Futaleufú, con vistas del valle y una colación.','laguna.jpg',['19 dic 2026']),
+ tour('bandera_nocturna','Cerro de la Bandera · Nocturna','nocturna','NOCTURNA · CERRO',
+  'Salida nocturna desde el sector del gimnasio escolar, con una propuesta de tablas y charcutería.','montanas.jpg',['26 dic 2026']),
+ tour('quila','Quila Seca','rural','RURAL · SENDERO',
+  'Ruta rural de mayor intensidad. Punto de encuentro propuesto en Plaza de Futaleufú, Oficina de Turismo.','montanas.jpg',['1 ene 2027'])
 ];
 const DESCRIPTIONS = {
  pueblo:'Caminatas cercanas a Futaleufú: Sendero Río Espolón y Cerro de la Bandera.',
@@ -80,21 +77,40 @@ function renderTours(){
    const top=document.createElement('span');top.className='route-tag';top.textContent=t.tag.split('·').slice(0,2).join(' · ');
    const h=document.createElement('h3');h.textContent=t.name;
    const desc=document.createElement('p');desc.textContent=t.description;
-   const info=document.createElement('span');info.className='route-info';
-   info.textContent=t.price==='Por definir'?'Precio por definir':`Valor propuesto: ${t.price} por persona`;
    const status=document.createElement('span');status.className='route-status';
-   status.textContent=t.stage;
+   status.textContent='Cupos limitados · máximo 12 personas';
    const dates=document.createElement('span');dates.className='route-dates';
    dates.textContent=t.dates.length?`Fechas propuestas: ${t.dates.join(' · ')}`:'Fechas por confirmar';
-   const foot=document.createElement('span');foot.className='route-action';foot.textContent='Consultar esta experiencia ↗';
-   content.append(top,h,desc,info,status,dates,foot); b.append(image,content);b.addEventListener('click',()=>chooseTour(t.id));container.append(b);
+   const foot=document.createElement('span');foot.className='route-action';foot.textContent='Consultar por WhatsApp ↗';
+   content.append(top,h,desc,status,dates,foot); b.append(image,content);b.addEventListener('click',()=>chooseTour(t.id));container.append(b);
  });
  const sel=document.getElementById('inquiryTour');
  TOURS.forEach(t=>{const opt=document.createElement('option');opt.value=t.id;opt.textContent=t.name;sel.append(opt)});
  sel.addEventListener('change',()=>{selectedTour=sel.value});
 }
 let activeCategory='todas';
-function chooseTour(id){selectedTour=id;document.getElementById('inquiryTour').value=id;document.getElementById('contacto').scrollIntoView({behavior:'smooth'});}
+function whatsappNumber(){
+ return String(window.SUR_CONFIG?.whatsappNumber||'').replace(/\D/g,'');
+}
+function whatsappMessage(t){
+ const title=t?`la experiencia ${t.name}`:'las caminatas de Sur Caminantes';
+ return `Hola, Sur Caminantes. Me interesa ${title}. ¿Me pueden informar sobre disponibilidad, fechas, valor y qué incluye la salida? Gracias.`;
+}
+function consultWhatsApp(id){
+ const t=TOURS.find(x=>x.id===id);
+ const n=whatsappNumber();
+ if(n.length>=10){
+  // Se abre dentro del gesto del usuario para evitar bloqueo de ventanas emergentes.
+  window.open(`https://wa.me/${n}?text=${encodeURIComponent(whatsappMessage(t))}`,'_blank','noopener,noreferrer');
+  return;
+ }
+ selectedTour=id||'';
+ document.getElementById('inquiryTour').value=id||'';
+ const feedback=document.getElementById('feedback');
+ feedback.textContent='WhatsApp comercial pendiente de configurar. Puedes copiar tu consulta personalizada aquí.';
+ document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
+}
+function chooseTour(id){consultWhatsApp(id);}
 function filterTours(cat){
  activeCategory=cat;
  const matched=[...document.querySelectorAll('.route-card')].filter(el=>cat==='todas'||el.dataset.cat===cat);
@@ -117,13 +133,15 @@ function initUI(){
  const mq=document.getElementById('mq');let s='';for(let i=0;i<4;i++)s+='<span>Futaleufú</span><span>Huellas</span><span>Bosque nativo</span><span>Sin pantallas</span><span>Guías locales</span><span>Patagonia</span>';mq.innerHTML=s;
  const ip=document.getElementById('ip');ip.innerHTML=ip.textContent.split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ');
  document.getElementById('copyInquiry').addEventListener('click',async()=>{
-  const t=TOURS.find(x=>x.id===document.getElementById('inquiryTour').value);
-  const message=`Hola, soy una persona interesada en ${t?'la experiencia '+t.name:'las experiencias de Sur Caminantes'}. ¿Podrían confirmarme fechas, cupos, nivel de dificultad, precio final con impuestos y servicios incluidos? Gracias.`;
+  const id=document.getElementById('inquiryTour').value;
+  if(whatsappNumber().length>=10){consultWhatsApp(id);return;}
+  const t=TOURS.find(x=>x.id===id);
+  const message=whatsappMessage(t);
   let success=false;
   try{await navigator.clipboard.writeText(message);success=true}catch(e){
    const ta=document.createElement('textarea');ta.value=message;document.body.append(ta);ta.select();success=document.execCommand('copy');ta.remove();
   }
-  document.getElementById('feedback').textContent=success?'Mensaje copiado. Ya puedes pegarlo en tu correo o chat.':'No se pudo copiar automáticamente. Prueba con otro navegador.';
+  document.getElementById('feedback').textContent=success?'WhatsApp comercial pendiente de configurar. Consulta copiada: puedes pegarla en WhatsApp.':'WhatsApp comercial pendiente de configurar. No se pudo copiar el mensaje.';
  });
 }
 function initAnimation(){
