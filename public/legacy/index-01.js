@@ -26,7 +26,7 @@ const TOURS = [
   'Caminata por el sector del Río Espolón, desde el mirador de la población, con una comida preparada durante la jornada.','rio.jpg','Marcha blanca · 12 a 18 participantes',['12 dic 2026','25 dic 2026']),
  tour('garcia','Miradores García','rural','RURAL · MIRADORES','$70.000*',
   'Ruta rural de miradores. Salida desde la Plaza de Futaleufú, con transporte de regreso y tortillas con acompañamientos.','montanas.jpg','Marcha blanca · 12 a 18 participantes',['13 dic 2026','20 dic 2026','27 dic 2026']),
- tour('contemplacion','Contemplación en Copa del Agua','nocturna','NOCTURNA · ESTRELLAS','$30.000*',
+ tour('contemplacion','Copa del Agua · Nocturna','nocturna','NOCTURNA · MIRADOR','$30.000*',
   'Caminata nocturna desde Laguna Espejo hacia Copa del Agua, con colación y bebidas calientes.','montanas.jpg','Marcha blanca · 12 a 18 participantes',['18 dic 2026','26 dic 2026']),
  tour('bandera','Cerro de la Bandera','pueblo','PUEBLO · CERRO','$35.000*',
   'Caminata diurna desde el sector del gimnasio escolar de Futaleufú, con vistas del valle y una colación.','laguna.jpg','Marcha blanca · 12 a 18 participantes',['19 dic 2026']),
@@ -92,26 +92,21 @@ function renderTours(){
  const sel=document.getElementById('inquiryTour');
  TOURS.forEach(t=>{const opt=document.createElement('option');opt.value=t.id;opt.textContent=t.name;sel.append(opt)});
  sel.addEventListener('change',()=>{selectedTour=sel.value});
- const more=document.getElementById('showMoreTours');
- more.addEventListener('click',()=>{expandedTours=true;filterTours(activeCategory)});
 }
-let activeCategory='pueblo',expandedTours=false;
+let activeCategory='todas';
 function chooseTour(id){selectedTour=id;document.getElementById('inquiryTour').value=id;document.getElementById('contacto').scrollIntoView({behavior:'smooth'});}
 function filterTours(cat){
- if(cat!==activeCategory)expandedTours=false; activeCategory=cat;
+ activeCategory=cat;
  const matched=[...document.querySelectorAll('.route-card')].filter(el=>cat==='todas'||el.dataset.cat===cat);
- document.querySelectorAll('.route-card').forEach(el=>{el.hidden=true});
- matched.forEach((el,i)=>{el.hidden=!expandedTours&&i>=6});
- const more=document.getElementById('showMoreTours'); more.hidden=expandedTours||matched.length<=6;
- more.textContent=`VER ${matched.length-6} EXPERIENCIAS MÁS ↓`;
+ document.querySelectorAll('.route-card').forEach(el=>{el.hidden=!(cat==='todas'||el.dataset.cat===cat)});
  document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.filter===cat)));
- document.querySelectorAll('[data-category]').forEach(el=>{const a=el.dataset.category===cat;el.setAttribute('aria-pressed',String(a));el.classList.toggle('is-active',a)});
+ document.querySelectorAll('[data-category]').forEach(el=>{const active=el.dataset.category===cat;el.setAttribute('aria-pressed',String(active));el.classList.toggle('is-active',active)});
  document.getElementById('filterDescription').textContent=DESCRIPTIONS[cat];
- document.getElementById('filterCount').textContent=`${matched.length} recorridos · ${cat==='todas'?'Todas las categorías':({pueblo:'Pueblo',rural:'Rural',nocturna:'Nocturna'}[cat])}`;
- // El filtro no requiere reubicar secciones fijadas.
+ document.getElementById('filterCount').textContent=`${matched.length} ${matched.length===1?'recorrido':'recorridos'} · ${cat==='todas'?'Todas las experiencias':({pueblo:'Pueblo',rural:'Rural',nocturna:'Nocturna'}[cat])}`;
 }
+
 function initUI(){
- initPhotos();renderTours();filterTours('pueblo');
+ initPhotos();renderTours();filterTours('todas');
  document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>filterTours(btn.dataset.filter)));
  document.querySelectorAll('[data-category]').forEach(btn=>btn.addEventListener('click',()=>{
   filterTours(btn.dataset.category);document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'});
