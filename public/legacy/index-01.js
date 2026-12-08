@@ -57,36 +57,83 @@ function initPhotos(){
   // Sin refresh asíncrono que desplace el scroll.
  }));
 }
+const TOUR_MEDIA = {
+ bandera:['/assets/images/user/mountain-walkers.webp','/assets/images/user/forest-path.webp','/assets/images/user/owl.webp'],
+ bandera_nocturna:['/assets/images/user/mountain-walkers.webp','/assets/images/user/hillside-photo.webp','/assets/images/user/owl.webp'],
+ espolon:['/assets/images/user/bridge-photo.webp','/assets/images/user/forest-path.webp','/assets/images/user/owl.webp'],
+ garcia:['/assets/images/user/hillside-photo.webp','/assets/images/user/mountain-walkers.webp','/assets/images/user/owl.webp'],
+ contemplacion:['/assets/images/user/mountain-walkers.webp','/assets/images/user/hillside-photo.webp','/assets/images/user/owl.webp'],
+ terror:['/assets/images/user/forest-path.webp','/assets/images/user/bridge-photo.webp','/assets/images/user/owl.webp'],
+ quila:['/assets/images/user/hillside-photo.webp','/assets/images/user/forest-path.webp','/assets/images/user/owl.webp']
+};
+const TOUR_SUMMARIES = {
+ terror:'Relatos locales bajo el cielo nocturno.',
+ espolon:'Senderos, río y sabores del territorio.',
+ garcia:'Miradores y paisaje rural de Futaleufú.',
+ contemplacion:'Una mirada nocturna desde el mirador.',
+ bandera:'Una caminata para mirar el valle desde arriba.',
+ bandera_nocturna:'Cerro de la Bandera al anochecer.',
+ quila:'Una ruta rural de mayor intensidad.'
+};
+const TOUR_MEETING = {
+ terror:'Plaza de Futaleufú',
+ espolon:'Mirador de la población',
+ garcia:'Plaza de Futaleufú',
+ contemplacion:'Laguna Espejo',
+ bandera:'Exterior del gimnasio escolar de Futaleufú',
+ bandera_nocturna:'Exterior del gimnasio escolar de Futaleufú',
+ quila:'Plaza de Futaleufú · Oficina de Turismo'
+};
+let lastTourTrigger=null;
+function makeTourText(tag,cls,value){
+ const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=value;return el;
+}
 function renderTours(){
  const container=document.getElementById('list');
- const photos={
-   bandera:'assets/images/user/mountain-walkers.webp',
-   bandera_nocturna:'assets/images/user/mountain-walkers.webp',
-   espolon:'assets/images/user/bridge-photo.webp',
-   garcia:'assets/images/user/hillside-photo.webp',
-   contemplacion:'assets/images/user/mountain-walkers.webp',
-   terror:'assets/images/user/forest-path.webp',
-   quila:'assets/images/user/hillside-photo.webp',
-  };
- const defaults={pueblo:'assets/images/user/forest-path.webp',rural:'assets/images/user/hillside-photo.webp',nocturna:'assets/images/user/owl.webp'};
- TOURS.forEach((t,i)=>{
-   const b=document.createElement('button'); b.type='button';b.className='route-card';b.dataset.cat=t.cat;b.dataset.i=i;
-   b.setAttribute('aria-label',`Consultar por ${t.name}`);
-   const image=document.createElement('img');image.loading='lazy';image.decoding='async';image.src=photos[t.id]||defaults[t.cat];image.alt='Fotografía de naturaleza y experiencias en Futaleufú';
+ TOURS.forEach(t=>{
+   const card=document.createElement('article');
+   card.className='route-card route-card--compact';card.dataset.cat=t.cat;
+   const image=document.createElement('img');image.loading='lazy';image.decoding='async';
+   image.src=TOUR_MEDIA[t.id][0];image.alt='Paisaje de Futaleufú (fotografía ilustrativa)';
    const content=document.createElement('div');content.className='route-copy';
-   const top=document.createElement('span');top.className='route-tag';top.textContent=t.tag.split('·').slice(0,2).join(' · ');
-   const h=document.createElement('h3');h.textContent=t.name;
-   const desc=document.createElement('p');desc.textContent=t.description;
-   const status=document.createElement('span');status.className='route-status';
-   status.textContent='Cupos limitados · máximo 12 personas';
-   const dates=document.createElement('span');dates.className='route-dates';
-   dates.textContent=t.dates.length?`Fechas propuestas: ${t.dates.join(' · ')}`:'Fechas por confirmar';
-   const foot=document.createElement('span');foot.className='route-action';foot.textContent='Consultar por WhatsApp ↗';
-   content.append(top,h,desc,status,dates,foot); b.append(image,content);b.addEventListener('click',()=>chooseTour(t.id));container.append(b);
+   const tag=makeTourText('span','route-tag',t.tag);
+   const name=makeTourText('h3','',t.name);
+   const summary=makeTourText('p','route-teaser',TOUR_SUMMARIES[t.id]);
+   const label=makeTourText('span','route-status','Cupos limitados · máximo 12 personas');
+   const open=document.createElement('button');open.type='button';open.className='route-open';
+   open.setAttribute('aria-label',`Ver detalles de ${t.name}`);
+   open.innerHTML='<span>DESCUBRIR LA RUTA</span><span class="route-open-arrow" aria-hidden="true">↗</span>';
+   open.addEventListener('click',()=>openTourDetails(t.id,open));
+   content.append(tag,name,summary,label,open);card.append(image,content);container.append(card);
  });
  const sel=document.getElementById('inquiryTour');
  TOURS.forEach(t=>{const opt=document.createElement('option');opt.value=t.id;opt.textContent=t.name;sel.append(opt)});
- sel.addEventListener('change',()=>{selectedTour=sel.value});
+ sel.addEventListener('change',()=>{selectedTour=sel.value;updateContactChannels()});
+ const dlg=document.getElementById('tourDialog');
+ document.getElementById('tourDialogClose').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',event=>{if(event.target===dlg)dlg.close()});
+ dlg.addEventListener('close',()=>lastTourTrigger?.focus());
+ document.getElementById('tourDialogWhatsapp').addEventListener('click',()=>consultWhatsApp(dlg.dataset.tour));
+ document.getElementById('tourDialogEmail').addEventListener('click',()=>consultEmail(dlg.dataset.tour));
+}
+function openTourDetails(id,trigger){
+ const t=TOURS.find(x=>x.id===id);if(!t)return;
+ const dlg=document.getElementById('tourDialog');lastTourTrigger=trigger;dlg.dataset.tour=t.id;
+ document.getElementById('tourDialogCategory').textContent=t.tag;
+ document.getElementById('tourDialogTitle').textContent=t.name;
+ document.getElementById('tourDialogDescription').textContent=t.description;
+ document.getElementById('tourDialogDates').textContent=t.dates.join(' · ');
+ document.getElementById('tourDialogMeeting').textContent=TOUR_MEETING[t.id]||'Por confirmar';
+ document.getElementById('tourDialogDifficulty').textContent=t.id==='quila'?'Mayor exigencia; nivel exacto por confirmar':'Por confirmar con el equipo de guías';
+ const gallery=document.getElementById('tourDialogGallery');gallery.replaceChildren();
+ const captions=['Paisaje del territorio','Entorno natural','Ave del territorio · fotografía ilustrativa'];
+ TOUR_MEDIA[t.id].forEach((src,index)=>{
+   const figure=document.createElement('figure');const img=document.createElement('img');
+   img.src=src;img.alt=captions[index]+' (imagen referencial)';img.loading='lazy';
+   figure.append(img,makeTourText('figcaption','',captions[index]));gallery.append(figure);
+ });
+ updateContactChannels();
+ dlg.showModal();
 }
 let activeCategory='todas';
 function whatsappNumber(){
@@ -96,21 +143,35 @@ function whatsappMessage(t){
  const title=t?`la experiencia ${t.name}`:'las caminatas de Sur Caminantes';
  return `Hola, Sur Caminantes. Me interesa ${title}. ¿Me pueden informar sobre disponibilidad, fechas, valor y qué incluye la salida? Gracias.`;
 }
-function consultWhatsApp(id){
- const t=TOURS.find(x=>x.id===id);
- const n=whatsappNumber();
- if(n.length>=10){
-  // Se abre dentro del gesto del usuario para evitar bloqueo de ventanas emergentes.
-  window.open(`https://wa.me/${n}?text=${encodeURIComponent(whatsappMessage(t))}`,'_blank','noopener,noreferrer');
-  return;
- }
- selectedTour=id||'';
- document.getElementById('inquiryTour').value=id||'';
- const feedback=document.getElementById('feedback');
- feedback.textContent='WhatsApp comercial pendiente de configurar. Puedes copiar tu consulta personalizada aquí.';
- document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
+function contactEmail(){
+ const value=String(window.SUR_CONFIG?.contactEmail||'').trim();
+ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)?value:'';
 }
-function chooseTour(id){consultWhatsApp(id);}
+function updateContactChannels(){
+ const wa=whatsappNumber().length>=10,email=!!contactEmail();
+ for(const id of ['tourDialogWhatsapp','contactWhatsApp']){
+  const btn=document.getElementById(id);if(btn)btn.disabled=!wa;
+ }
+ for(const id of ['tourDialogEmail','contactEmail']){
+  const btn=document.getElementById(id);if(btn)btn.disabled=!email;
+ }
+ const availability=document.getElementById('contactAvailability');
+ if(availability)availability.textContent=wa||email?'Selecciona una experiencia y envía tu consulta directamente.':'WhatsApp y correo comercial pendientes de configurar para habilitar el envío.';
+}
+function consultWhatsApp(id){
+ const n=whatsappNumber();
+ if(n.length<10){updateContactChannels();return;}
+ const t=TOURS.find(x=>x.id===id);
+ const url=`https://wa.me/${n}?text=${encodeURIComponent(whatsappMessage(t))}`;
+ window.open(url,'_blank','noopener,noreferrer');
+}
+function consultEmail(id){
+ const email=contactEmail();if(!email){updateContactChannels();return;}
+ const t=TOURS.find(x=>x.id===id);
+ const subject=t?`Consulta · ${t.name} · Sur Caminantes`:'Consulta · Sur Caminantes';
+ const link=`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(whatsappMessage(t))}`;
+ window.location.href=link;
+}
 function filterTours(cat){
  activeCategory=cat;
  const matched=[...document.querySelectorAll('.route-card')].filter(el=>cat==='todas'||el.dataset.cat===cat);
@@ -132,17 +193,13 @@ function initUI(){
  document.querySelectorAll('#mainnav a').forEach(a=>a.addEventListener('click',()=>{head.classList.remove('is-open');menu.setAttribute('aria-expanded','false')}));
  const mq=document.getElementById('mq');let s='';for(let i=0;i<4;i++)s+='<span>Futaleufú</span><span>Huellas</span><span>Bosque nativo</span><span>Sin pantallas</span><span>Guías locales</span><span>Patagonia</span>';mq.innerHTML=s;
  const ip=document.getElementById('ip');ip.innerHTML=ip.textContent.split(' ').map(w=>`<span class="wd">${w}</span>`).join(' ');
- document.getElementById('copyInquiry').addEventListener('click',async()=>{
-  const id=document.getElementById('inquiryTour').value;
-  if(whatsappNumber().length>=10){consultWhatsApp(id);return;}
-  const t=TOURS.find(x=>x.id===id);
-  const message=whatsappMessage(t);
-  let success=false;
-  try{await navigator.clipboard.writeText(message);success=true}catch(e){
-   const ta=document.createElement('textarea');ta.value=message;document.body.append(ta);ta.select();success=document.execCommand('copy');ta.remove();
-  }
-  document.getElementById('feedback').textContent=success?'WhatsApp comercial pendiente de configurar. Consulta copiada: puedes pegarla en WhatsApp.':'WhatsApp comercial pendiente de configurar. No se pudo copiar el mensaje.';
+ document.getElementById('contactWhatsApp').addEventListener('click',()=>{
+   consultWhatsApp(document.getElementById('inquiryTour').value);
  });
+ document.getElementById('contactEmail').addEventListener('click',()=>{
+   consultEmail(document.getElementById('inquiryTour').value);
+ });
+ updateContactChannels();
 }
 function initAnimation(){
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
