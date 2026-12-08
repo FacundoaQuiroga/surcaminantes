@@ -12,54 +12,37 @@ const STORY_PHOTOS = [
  'assets/images/user/hillside-photo.webp'
 ];
 const FALLBACK = { hero: PHOTOS.hero, c1: PHOTOS.c1, c2: PHOTOS.c2, c3: PHOTOS.c3 };
-const TOUR_PHOTOS = {
- bandera:'assets/images/user/mountain-walkers.webp',
- baeza:'assets/images/user/forest-path.webp',
- azul:'assets/images/user/bridge-photo.webp',
- huemul:'assets/images/user/hillside-photo.webp',
- copa:'assets/images/user/pinecones.webp'
-};
 // Fuente: hoja "Marcha blanca dic" de Planes Turismo Definitivo ctm(2).xlsx.
 // Fechas, precios y cupos son propuestas de marcha blanca, sujetos a confirmación.
 // La salida de Quila Seca está programada en el Excel para enero de 2027.
-const tour = (id,name,cat,tag,price,description,photo,stage='Etapa posterior',dates=[])=>({
+const tour = (id,name,cat,tag,price,description,photo,stage='Marcha blanca',dates=[])=>({
  id,name,cat,tag,price,description,photo,stage,dates
 });
 const TOURS = [
  // MARCHA BLANCA: 3 guías por salida, mínimo 12 y máximo 18 participantes.
  tour('terror','Historias en el Cementerio','nocturna','NOCTURNA · RELATOS','$25.000*',
   'Caminata nocturna con relatos locales. Inicio en la Plaza de Futaleufú y una pausa junto al Puente Gelvez.','valle.jpg','Marcha blanca · 12 a 18 participantes',['11 dic 2026']),
- tour('espolon','Sendero Río Espolón','huellas','HUELLAS · PUEBLO','$30.000*',
+ tour('espolon','Sendero Río Espolón','pueblo','PUEBLO · SENDERO','$30.000*',
   'Caminata por el sector del Río Espolón, desde el mirador de la población, con una comida preparada durante la jornada.','rio.jpg','Marcha blanca · 12 a 18 participantes',['12 dic 2026','25 dic 2026']),
- tour('garcia','Miradores García','huellas','HUELLAS · RURAL','$70.000*',
+ tour('garcia','Miradores García','rural','RURAL · MIRADORES','$70.000*',
   'Ruta rural de miradores. Salida desde la Plaza de Futaleufú, con transporte de regreso y tortillas con acompañamientos.','montanas.jpg','Marcha blanca · 12 a 18 participantes',['13 dic 2026','20 dic 2026','27 dic 2026']),
  tour('contemplacion','Contemplación en Copa del Agua','nocturna','NOCTURNA · ESTRELLAS','$30.000*',
   'Caminata nocturna desde Laguna Espejo hacia Copa del Agua, con colación y bebidas calientes.','montanas.jpg','Marcha blanca · 12 a 18 participantes',['18 dic 2026','26 dic 2026']),
- tour('bandera','Cerro de la Bandera','huellas','HUELLAS · PUEBLO','$35.000*',
+ tour('bandera','Cerro de la Bandera','pueblo','PUEBLO · CERRO','$35.000*',
   'Caminata diurna desde el sector del gimnasio escolar de Futaleufú, con vistas del valle y una colación.','laguna.jpg','Marcha blanca · 12 a 18 participantes',['19 dic 2026']),
  tour('bandera_nocturna','Cerro de la Bandera · Nocturna','nocturna','NOCTURNA · CERRO','$30.000*',
   'Salida nocturna desde el sector del gimnasio escolar, con una propuesta de tablas y charcutería.','montanas.jpg','Marcha blanca · 12 a 18 participantes',['26 dic 2026']),
- tour('quila','Quila Seca','huellas','HUELLAS · RURAL','$200.000*',
+ tour('quila','Quila Seca','rural','RURAL · SENDERO','$200.000*',
   'Ruta rural de mayor intensidad. Punto de encuentro propuesto en Plaza de Futaleufú, Oficina de Turismo.','montanas.jpg','Marcha blanca · 12 a 18 participantes',['1 ene 2027']),
 
- // PROPUESTAS POSTERIORES: no figuran en el calendario de marcha blanca.
- tour('entretenimiento','Encuentro en La Isla','nocturna','NOCTURNA · EXPERIENCIA','$50.000*',
-  'Una experiencia nocturna en estudio. Requiere definir traslado, seguridad y permisos.','rio-azul.jpg'),
- tour('sonoterapia','Sonoterapia en La Isla','mindfulness','MINDFULNESS · SONIDO','Por definir',
-  'Una sesión de descanso y escucha en un entorno natural y con una secuencia guiada.','bosque-sesion.jpeg'),
- tour('banobosque','Baño de bosque en El Azul','mindfulness','MINDFULNESS · BOSQUE','Por definir',
-  'Recorrido pausado para observar, escuchar y disfrutar el bosque.','bosque-sesion.jpeg'),
- tour('dificultad','Asado patagónico en La Dificultad','patagonia','EXPERIENCIA PATAGÓNICA','$250.000*',
-  'Caminata suave y asado patagónico junto a un anfitrión local.','valle.jpg'),
- tour('isla','Asado patagónico en La Isla','patagonia','EXPERIENCIA PATAGÓNICA','$250.000*',
-  'Encuentro con anfitriones locales, gastronomía tradicional y traslados sujetos a planificación.','rio-azul.jpg')
+
 ];
 const DESCRIPTIONS = {
- huellas:'Desde paseos tranquilos hasta senderos de montaña. Elige según tu ritmo.',
- nocturna:'Salidas nocturnas propuestas para descubrir Futaleufú: relatos, miradores y paisajes al anochecer.',
- mindfulness:'Experiencias pausadas para observar, escuchar y encontrar momentos de tranquilidad en la naturaleza.',
- patagonia:'Jornadas con paisajes, pobladores, gastronomía y saberes locales.',
- todas:'Explora el conjunto de experiencias planteadas para Sur Caminantes.'
+ pueblo:'Caminatas cercanas a Futaleufú: Sendero Río Espolón y Cerro de la Bandera.',
+ rural:'Rutas rurales de marcha blanca: Miradores García y Quila Seca.',
+ nocturna:'Salidas nocturnas de marcha blanca: Cementerio, Copa del Agua y Cerro de la Bandera.',
+ todas:'Las siete experiencias de la marcha blanca, según el calendario del Excel.'
+
 };
 let selectedTour='';
 const resolved={...FALLBACK};
@@ -87,10 +70,8 @@ function renderTours(){
    contemplacion:'assets/images/user/mountain-walkers.webp',
    terror:'assets/images/user/forest-path.webp',
    quila:'assets/images/user/hillside-photo.webp',
-   banobosque:'assets/images/user/forest-path.webp',
-   sonoterapia:'assets/images/user/pinecones.webp'
- };
- const defaults={huellas:'assets/images/user/forest-path.webp',nocturna:'assets/images/user/owl.webp',mindfulness:'assets/images/user/pinecones.webp',patagonia:'assets/images/user/mountain-walkers.webp'};
+  };
+ const defaults={pueblo:'assets/images/user/forest-path.webp',rural:'assets/images/user/hillside-photo.webp',nocturna:'assets/images/user/owl.webp'};
  TOURS.forEach((t,i)=>{
    const b=document.createElement('button'); b.type='button';b.className='route-card';b.dataset.cat=t.cat;b.dataset.i=i;
    b.setAttribute('aria-label',`Consultar por ${t.name}`);
@@ -114,7 +95,7 @@ function renderTours(){
  const more=document.getElementById('showMoreTours');
  more.addEventListener('click',()=>{expandedTours=true;filterTours(activeCategory)});
 }
-let activeCategory='huellas',expandedTours=false;
+let activeCategory='pueblo',expandedTours=false;
 function chooseTour(id){selectedTour=id;document.getElementById('inquiryTour').value=id;document.getElementById('contacto').scrollIntoView({behavior:'smooth'});}
 function filterTours(cat){
  if(cat!==activeCategory)expandedTours=false; activeCategory=cat;
@@ -126,11 +107,11 @@ function filterTours(cat){
  document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.filter===cat)));
  document.querySelectorAll('[data-category]').forEach(el=>{const a=el.dataset.category===cat;el.setAttribute('aria-pressed',String(a));el.classList.toggle('is-active',a)});
  document.getElementById('filterDescription').textContent=DESCRIPTIONS[cat];
- document.getElementById('filterCount').textContent=`${matched.length} recorridos · ${cat==='todas'?'Todas las categorías':({huellas:'Huellas',nocturna:'Nocturna',mindfulness:'Mindfulness',patagonia:'Patagónica'}[cat])}`;
+ document.getElementById('filterCount').textContent=`${matched.length} recorridos · ${cat==='todas'?'Todas las categorías':({pueblo:'Pueblo',rural:'Rural',nocturna:'Nocturna'}[cat])}`;
  // El filtro no requiere reubicar secciones fijadas.
 }
 function initUI(){
- initPhotos();renderTours();filterTours('huellas');
+ initPhotos();renderTours();filterTours('pueblo');
  document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>filterTours(btn.dataset.filter)));
  document.querySelectorAll('[data-category]').forEach(btn=>btn.addEventListener('click',()=>{
   filterTours(btn.dataset.category);document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'});
