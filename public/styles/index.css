@@ -1129,3 +1129,93 @@ body{overflow-x:clip}
  .tour-dialog-actions button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.route-open-arrow{transition:none}}
+
+
+/* Marcha blanca · Tarjetas con fotografía protagonista y CTA legible.
+   Escritorio: dos columnas; tableta: una columna; móvil: imagen panorámica superior. */
+.idx .route-grid{gap:clamp(16px,1.8vw,28px)}
+.idx .route-card.route-card--compact{
+  grid-template-columns:minmax(190px,36%) minmax(0,1fr);
+  min-height:clamp(236px,19vw,284px);
+  border-radius:15px;
+  align-items:stretch;
+}
+.idx .route-card--compact>img{
+  display:block;width:100%;height:100%;min-height:0;object-fit:cover;
+  object-position:center;filter:saturate(.95) contrast(1.04);
+}
+.idx .route-card--compact .route-copy{
+  display:flex;align-items:stretch;justify-content:space-between;
+  gap:clamp(8px,.9vw,13px);padding:clamp(18px,2vw,28px);
+}
+.idx .route-card--compact .route-copy h3{
+  font-size:clamp(25px,2.45vw,39px);line-height:1.04;
+  text-wrap:balance;
+}
+.idx .route-card--compact .route-teaser{font-size:13px;line-height:1.5;max-width:40ch}
+.idx .route-card--compact .route-status{font-size:11px;line-height:1.45}
+.idx .route-card--compact .route-open{
+  width:100%;max-width:none;margin-top:auto;padding-top:8px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;min-height:58px;color:#e5a519;
+  font-size:11px;letter-spacing:.07em;
+}
+.idx .route-card--compact .route-open-arrow{
+  flex:0 0 58px;width:58px;height:58px;
+  border:2px solid #e5a519;background:rgba(229,165,25,.08);
+  border-radius:50%;font-size:32px;line-height:1;
+  box-shadow:0 0 0 5px rgba(229,165,25,.08);
+}
+.idx .route-card--compact .route-open:focus-visible{
+  outline:2px solid #ffcf65;outline-offset:4px;border-radius:6px
+}
+@media(min-width:761px) and (max-width:1150px){
+  .idx .route-grid{grid-template-columns:minmax(0,1fr)}
+  .idx .route-card.route-card--compact{
+    grid-template-columns:minmax(230px,35%) minmax(0,1fr);
+    min-height:250px
+  }
+}
+@media(max-width:760px){
+  .idx .route-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .idx .route-card.route-card--compact{
+    grid-template-columns:minmax(150px,38%) minmax(0,1fr);
+    min-height:236px;
+  }
+  .idx .route-card--compact .route-copy{padding:18px;gap:8px}
+  .idx .route-card--compact .route-copy h3{font-size:clamp(25px,5.5vw,34px)}
+  .idx .route-card--compact .route-teaser{display:block!important;font-size:12px}
+  .idx .route-card--compact .route-open{font-size:10px;min-height:52px}
+  .idx .route-card--compact .route-open-arrow{
+    flex-basis:52px;width:52px;height:52px;font-size:29px
+  }
+}
+@media(max-width:540px){
+  .idx .route-card.route-card--compact{
+    display:flex;flex-direction:column;min-height:0
+  }
+  .idx .route-card--compact>img{
+    display:block;width:100%;height:auto;aspect-ratio:16/9;
+    object-fit:cover;object-position:center;flex-shrink:0
+  }
+  .idx .route-card--compact .route-copy{
+    padding:19px 19px 17px;gap:9px;align-items:stretch
+  }
+  .idx .route-card--compact .route-copy h3{
+    font-size:clamp(28px,8vw,40px)
+  }
+  .idx .route-card--compact .route-teaser{
+    display:block!important;max-width:none;font-size:13px
+  }
+  .idx .route-card--compact .route-status{font-size:12px}
+  .idx .route-card--compact .route-open{
+    margin-top:8px;min-height:58px;font-size:11px
+  }
+  .idx .route-card--compact .route-open-arrow{
+    flex-basis:58px;width:58px;height:58px;font-size:32px
+  }
+  .tour-dialog{width:calc(100vw - 16px);max-height:calc(100dvh - 24px)}
+  .tour-dialog-panel{padding:clamp(17px,5vw,25px)}
+  .tour-dialog-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tour-dialog-gallery img{aspect-ratio:1/1}
+}
