@@ -1071,3 +1071,6 @@ body{overflow-x:clip}
  .terr#sendero .story-bottom{left:20px!important;right:20px!important;bottom:22px!important}
 }
 @media(prefers-reduced-motion:reduce){.terr#sendero .story-media,.terr#sendero .story-scene{transition:none!important}}
+
+/* Marcha blanca: tres categorías reales según la planilla */
+@media (min-width: 761px){.idx .category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
