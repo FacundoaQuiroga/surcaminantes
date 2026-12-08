@@ -18,7 +18,7 @@
 </div>
 <div class="filter-intro"><p id="filterDescription">Senderismo por rutas del pueblo, sectores rurales y travesías de mayor exigencia.</p><span id="filterCount">Rutas de Huellas</span></div>
 <div class="list route-grid" id="list"></div><button class="show-more" hidden="" id="showMoreTours" type="button">VER MÁS EXPERIENCIAS ↓</button>
-<p class="note">Actividades sujetas a confirmación de fechas, disponibilidad y condiciones. Consulta antes de organizar tu salida.</p>
+<p class="note">Marcha blanca: valores por persona y fechas propuestas según la planificación de diciembre de 2026 y enero de 2027. Cada salida requiere entre 12 y 18 participantes. Fechas, cupos, tarifas finales, servicios incluidos y realización sujetos a confirmación. *Precios referenciales.</p>
 <div class="detail"><p>¿No sabes qué ruta elegir? Podemos orientarte según el tipo de experiencia que buscas. La duración, exigencia y logística se comunicarán para cada salida confirmada.</p><a class="link-arrow" href="#contacto">CONSULTAR UNA SALIDA ↗</a></div>
 </section>
 </template>
