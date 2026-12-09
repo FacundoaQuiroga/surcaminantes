@@ -1607,3 +1607,74 @@ body{overflow-x:clip}
  .tour-dialog .tour-dialog-actions{flex-direction:column;width:100%}
  .tour-dialog .tour-dialog-actions button{width:100%}
 }
+
+
+/* Refinamiento solicitado: popup solo informativo, amarillo cálido y tipografía amplia. */
+.tour-dialog{
+  background:#f4dc87!important;
+  color:#351d0d!important;
+  border-color:#dca94d!important;
+}
+.tour-dialog .tour-dialog-overline{
+  font-size:13px!important;
+  color:#88400f!important;
+}
+.tour-dialog h3{
+  font-size:clamp(48px,5.5vw,72px)!important;
+  color:#351d0d!important;
+  line-height:1.01!important;
+}
+.tour-dialog .tour-dialog-lead{
+  font-size:clamp(18px,1.65vw,21px)!important;
+  color:#46290f!important;
+  line-height:1.52!important;
+}
+.tour-dialog .tour-dialog-facts{
+  gap:12px!important;
+}
+.tour-dialog .tour-dialog-facts>div{
+  background:#fff3c6!important;
+  border:1px solid #cfa05b6b!important;
+  border-radius:12px!important;
+  padding:15px 18px!important;
+}
+.tour-dialog .tour-dialog-facts span{
+  font-size:11px!important;
+  color:#904b19!important;
+}
+.tour-dialog .tour-dialog-facts strong{
+  font-size:clamp(14px,1.3vw,17px)!important;
+  color:#351d0d!important;
+  line-height:1.4!important;
+}
+.tour-dialog .tour-dialog-disclaimer{
+  font-size:12px!important;
+  color:#6e4b28!important;
+}
+.tour-dialog .tour-dialog-close{
+  background:#fff2c6!important;
+  border:1px solid #9e6d37!important;
+  color:#351d0d!important;
+  width:44px!important;height:44px!important;
+}
+.tour-dialog .tour-dialog-actions button{
+  font-size:12px!important;
+  min-height:50px!important;
+}
+@media (min-width:900px) and (min-height:650px){
+  .tour-dialog{
+    width:min(940px,calc(100vw - 48px),calc((100dvh - 52px)*16/9))!important;
+    aspect-ratio:16/9!important;
+    max-height:calc(100dvh - 52px)!important;
+  }
+  .tour-dialog-panel{
+    gap:clamp(10px,1.2vw,16px)!important;
+    padding:clamp(27px,2.9vw,36px)!important;
+  }
+}
+@media(max-width:600px){
+  .tour-dialog h3{font-size:clamp(37px,9.1vw,52px)!important}
+  .tour-dialog .tour-dialog-lead{font-size:17px!important}
+  .tour-dialog .tour-dialog-facts strong{font-size:15px!important}
+  .tour-dialog .tour-dialog-disclaimer{font-size:11px!important}
+}
