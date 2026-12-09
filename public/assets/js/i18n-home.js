@@ -243,5 +243,8 @@ window.SUR_EN_HOME = {
   "Pronóstico temporalmente no disponible.": "Forecast temporarily unavailable.",
   "CONSULTAS · WHATSAPP PRÓXIMAMENTE": "ENQUIRIES · WHATSAPP COMING SOON",
   "Cerrar ficha de experiencia": "Close experience details",
-  "Filtrar experiencias por tipo de recorrido": "Filter experiences by category"
+  "Filtrar experiencias por tipo de recorrido": "Filter experiences by category",
+  "Fechas, dificultad y servicios sujetos a confirmación. Puedes consultar por correo electrónico; WhatsApp estará disponible próximamente.": "Dates, difficulty and services are subject to confirmation. Enquire by email; WhatsApp will be available soon.",
+  "Marcha blanca: cupos limitados, máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación. Consulta por correo electrónico el valor y los servicios incluidos en cada experiencia.": "Pilot season: limited spaces, maximum 12 people per outing. Dates and availability are subject to confirmation. Ask by email about prices and included services.",
+  "Puedes consultar por correo electrónico. WhatsApp estará disponible próximamente.": "Enquire by email. WhatsApp will be available soon."
 };
