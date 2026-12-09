@@ -62,8 +62,8 @@ const photo=(folder,name)=>PHOTO_BASE+encodeURIComponent(folder)+'/'+encodeURICo
 const TOUR_MEDIA = {
  bandera:[photo('Cerro Bandera','_DSC3883.jpg'),photo('Cerro Bandera','_DSC3884.jpg')],
  bandera_nocturna:[photo('Fotos Nocturnas','_DSC3582.jpg'),photo('Cerro Bandera','_DSC3885.jpg')],
- espolon:[photo('Sendero Río Espolón','_DSC3878.jpg'),photo('Sendero Río Espolón','_DSC3880.jpg')],
- garcia:[photo('Miradores García','_DSC3870.jpg'),photo('Miradores García','_DSC3872.jpg')],
+ espolon:[photo('Sendero Río Espolón','_DSC3880.jpg'),photo('Sendero Río Espolón','_DSC3882.jpg')],
+ garcia:[photo('Miradores García','_DSC3872.jpg'),photo('Miradores García','_DSC3870.jpg')],
  contemplacion:[photo('Fotos Nocturnas','_DSC3587.jpg'),photo('Fotos Nocturnas','_DSC3585.jpg')],
  terror:[photo('Fotos Nocturnas','_DSC3599.jpg'),photo('Fotos Nocturnas','_DSC3606.jpg')],
  quila:[photo('Quila Seca','_DSC1579.jpg'),photo('Quila Seca','_DSC1582.jpg')]
@@ -95,7 +95,7 @@ function renderTours(){
  const container=document.getElementById('list');
  TOURS.forEach(t=>{
    const card=document.createElement('article');
-   card.className='route-card route-card--compact';card.dataset.cat=t.cat;
+   card.className='route-card route-card--compact';card.dataset.cat=t.cat;card.dataset.id=t.id;
    const image=document.createElement('img');image.loading='lazy';image.decoding='async';
    image.src=TOUR_MEDIA[t.id][0];image.alt=`Fotografía de ${t.name} en Futaleufú`;image.onerror=()=>{image.onerror=null;image.src='/assets/images/user/forest-path.webp'};
    const content=document.createElement('div');content.className='route-copy';
