@@ -20,6 +20,31 @@ import Home15Planifica from '~/components/home/Home15Planifica.vue'
 import Home16Contacto from '~/components/home/Home16Contacto.vue'
 import HomeFloatingTools from '~/components/home/HomeFloatingTools.vue'
 definePageMeta({ path: "/" })
+// Evita restauraciones de scroll incorrectas de Firefox al refrescar la portada.
+// Si hay un ancla (por ejemplo #tours), se respeta esa sección.
+onMounted(() => {
+  if (!import.meta.client) return
+  if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
+  const restore = () => {
+    const hash = window.location.hash
+    let target: HTMLElement | null = null
+    if (hash) {
+      try { target = document.getElementById(decodeURIComponent(hash.slice(1))) }
+      catch { target = document.getElementById(hash.slice(1)) }
+    }
+    const top = target
+      ? Math.max(0, target.getBoundingClientRect().top + window.scrollY - 90)
+      : 0
+    const previous = document.documentElement.style.scrollBehavior
+    document.documentElement.style.scrollBehavior = 'auto'
+    window.scrollTo(0, top)
+    document.documentElement.style.scrollBehavior = previous
+  }
+  requestAnimationFrame(() => requestAnimationFrame(restore))
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', restore, { once: true })
+  }
+})
 useHead({
   "title": "Sur Caminantes | Caminatas y experiencias en Futaleufú, Patagonia",
   "meta": [
