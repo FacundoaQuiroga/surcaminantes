@@ -56,15 +56,19 @@ function initPhotos(){
   // Sin refresh asíncrono que desplace el scroll.
  }));
 }
+// Fotografías reales de marcha blanca, optimizadas a 1600 px.
+const PHOTO_BASE='/assets/images/web-optimizadas/';
+const photo=(folder,name)=>PHOTO_BASE+encodeURIComponent(folder)+'/'+encodeURIComponent(name);
 const TOUR_MEDIA = {
- bandera:['/assets/images/user/mountain-walkers.webp','/assets/images/user/forest-path.webp','/assets/images/user/owl.webp'],
- bandera_nocturna:['/assets/images/user/mountain-walkers.webp','/assets/images/user/hillside-photo.webp','/assets/images/user/owl.webp'],
- espolon:['/assets/images/user/bridge-photo.webp','/assets/images/user/forest-path.webp','/assets/images/user/owl.webp'],
- garcia:['/assets/images/user/hillside-photo.webp','/assets/images/user/mountain-walkers.webp','/assets/images/user/owl.webp'],
- contemplacion:['/assets/images/user/mountain-walkers.webp','/assets/images/user/hillside-photo.webp','/assets/images/user/owl.webp'],
- terror:['/assets/images/user/forest-path.webp','/assets/images/user/bridge-photo.webp','/assets/images/user/owl.webp'],
- quila:['/assets/images/user/hillside-photo.webp','/assets/images/user/forest-path.webp','/assets/images/user/owl.webp']
+ bandera:[photo('Cerro Bandera','_DSC3883.jpg'),photo('Cerro Bandera','_DSC3884.jpg')],
+ bandera_nocturna:[photo('Fotos Nocturnas','_DSC3582.jpg'),photo('Cerro Bandera','_DSC3885.jpg')],
+ espolon:[photo('Sendero Río Espolón','_DSC3878.jpg'),photo('Sendero Río Espolón','_DSC3880.jpg')],
+ garcia:[photo('Miradores García','_DSC3870.jpg'),photo('Miradores García','_DSC3872.jpg')],
+ contemplacion:[photo('Fotos Nocturnas','_DSC3587.jpg'),photo('Fotos Nocturnas','_DSC3585.jpg')],
+ terror:[photo('Fotos Nocturnas','_DSC3599.jpg'),photo('Fotos Nocturnas','_DSC3606.jpg')],
+ quila:[photo('Quila Seca','_DSC1579.jpg'),photo('Quila Seca','_DSC1582.jpg')]
 };
+
 const TOUR_SUMMARIES = {
  terror:'Relatos locales bajo el cielo nocturno.',
  espolon:'Senderos, río y sabores del territorio.',
@@ -93,7 +97,7 @@ function renderTours(){
    const card=document.createElement('article');
    card.className='route-card route-card--compact';card.dataset.cat=t.cat;
    const image=document.createElement('img');image.loading='lazy';image.decoding='async';
-   image.src=TOUR_MEDIA[t.id][0];image.alt='Paisaje de Futaleufú (fotografía ilustrativa)';
+   image.src=TOUR_MEDIA[t.id][0];image.alt=`Fotografía de ${t.name} en Futaleufú`;image.onerror=()=>{image.onerror=null;image.src='/assets/images/user/forest-path.webp'};
    const content=document.createElement('div');content.className='route-copy';
    const tag=makeTourText('span','route-tag',t.tag);
    const name=makeTourText('h3','',t.name);
