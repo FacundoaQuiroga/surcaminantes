@@ -41,7 +41,7 @@ services:
       - "traefik.http.routers.surcaminantes.service=surcaminantes"
       - "traefik.http.routers.surcaminantes.middlewares=surcaminantes-canonical"
       - "traefik.http.middlewares.surcaminantes-canonical.redirectregex.regex=^https://www\\.surcaminantes\\.cl/(.*)"
-      - "traefik.http.middlewares.surcaminantes-canonical.redirectregex.replacement=https://surcaminantes.cl/$$${1}"
+      - "traefik.http.middlewares.surcaminantes-canonical.redirectregex.replacement=https://surcaminantes.cl/${1}"
       - "traefik.http.middlewares.surcaminantes-canonical.redirectregex.permanent=true"
       - "traefik.http.services.surcaminantes.loadbalancer.server.port=80"
 networks:
