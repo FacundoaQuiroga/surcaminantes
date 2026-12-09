@@ -41,10 +41,10 @@
       <button id="tourDialogWhatsapp" type="button">Consultar por WhatsApp ↗</button>
       <button id="tourDialogEmail" type="button">Consultar por correo ↗</button>
     </div>
-    <p class="tour-dialog-disclaimer">Fechas, dificultad y servicios sujetos a confirmación. Los canales de contacto se habilitarán al configurar los datos comerciales.</p>
+    <p class="tour-dialog-disclaimer">Fechas, dificultad y servicios sujetos a confirmación. Puedes consultar por correo electrónico; WhatsApp estará disponible próximamente.</p>
   </div>
 </dialog>
-<p class="note">Marcha blanca: cupos limitados, máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación. Consulta por WhatsApp el valor y los servicios incluidos en cada experiencia.</p>
+<p class="note">Marcha blanca: cupos limitados, máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación. Consulta por correo electrónico el valor y los servicios incluidos en cada experiencia.</p>
 <div class="detail"><p>¿No sabes qué ruta elegir? Podemos orientarte según el tipo de experiencia que buscas. La duración, exigencia y logística se comunicarán para cada salida confirmada.</p><a class="link-arrow" href="#contacto">CONSULTAR UNA SALIDA ↗</a></div>
 </section>
 </template>
