@@ -60,12 +60,12 @@ function initPhotos(){
 const PHOTO_BASE='/assets/images/web-optimizadas/';
 const photo=(folder,name)=>PHOTO_BASE+encodeURIComponent(folder)+'/'+encodeURIComponent(name);
 const TOUR_MEDIA = {
- bandera:[photo('Cerro Bandera','_DSC3883.jpg'),photo('Cerro Bandera','_DSC3884.jpg')],
- bandera_nocturna:[photo('Fotos Nocturnas','_DSC3582.jpg'),photo('Cerro Bandera','_DSC3885.jpg')],
+ bandera:[photo('Cerro Bandera','_DSC3888.jpg'),photo('Cerro Bandera','_DSC3883.jpg')],
+ bandera_nocturna:[photo('Fotos Nocturnas','_DSC3606.jpg'),photo('Fotos Nocturnas','_DSC3582.jpg')],
  espolon:[photo('Sendero Río Espolón','_DSC3880.jpg'),photo('Sendero Río Espolón','_DSC3882.jpg')],
  garcia:[photo('Miradores García','_DSC3872.jpg'),photo('Miradores García','_DSC3870.jpg')],
- contemplacion:[photo('Fotos Nocturnas','_DSC3587.jpg'),photo('Fotos Nocturnas','_DSC3585.jpg')],
- terror:[photo('Fotos Nocturnas','_DSC3599.jpg'),photo('Fotos Nocturnas','_DSC3606.jpg')],
+ contemplacion:[photo('Fotos Nocturnas','_DSC3599.jpg'),photo('Fotos Nocturnas','_DSC3606.jpg')],
+ terror:[photo('Fotos Nocturnas','_DSC3587.jpg'),photo('Fotos Nocturnas','_DSC3585.jpg')],
  quila:[photo('Quila Seca','_DSC1579.jpg'),photo('Quila Seca','_DSC1582.jpg')]
 };
 
