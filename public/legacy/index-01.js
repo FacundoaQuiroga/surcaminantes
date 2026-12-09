@@ -7,7 +7,7 @@ const PHOTOS = {
  c3: 'assets/images/user/mountain-walkers.webp'
 };
 const STORY_PHOTOS = [
- 'assets/images/user/forest-path.webp',
+ '/assets/images/fotografias-web/Quila%20Seca/_DSC1582.jpg',
  'assets/images/user/bridge-photo.webp',
  'assets/images/user/hillside-photo.webp'
 ];
