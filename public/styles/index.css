@@ -1532,3 +1532,78 @@ body{overflow-x:clip}
 .cta .inquiry-actions button:focus-visible,
 .idx .filter-reset:focus-visible{outline:2px solid #e5a519;outline-offset:3px}
 #tours,#contacto{scroll-margin-top:100px}
+
+
+/* Detalle de recorrido: una sola columna, texto amplio y sin galería.
+   En escritorio conserva proporción 16:9; móvil adapta alto al contenido. */
+.tour-dialog{width:min(900px,calc(100vw - 36px));max-width:none}
+.tour-dialog-panel{
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:space-between!important;
+  gap:clamp(12px,1.5vw,20px)!important;
+  min-height:0!important;
+  padding:clamp(26px,3.1vw,42px)!important;
+}
+.tour-dialog .tour-dialog-overline{
+  font-size:12px;line-height:1.3;letter-spacing:.14em;
+  margin:0!important;align-self:flex-start!important;
+}
+.tour-dialog h3{
+  font-size:clamp(42px,5vw,65px)!important;line-height:1.02!important;
+  max-width:95%!important;letter-spacing:-.01em;
+  margin:0!important;padding-right:24px!important;
+}
+.tour-dialog .tour-dialog-lead{
+  max-width:75ch;font-size:clamp(16px,1.55vw,19px)!important;
+  line-height:1.52!important;margin:0!important;
+}
+.tour-dialog .tour-dialog-facts{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;margin:0!important;align-self:stretch!important;
+}
+.tour-dialog .tour-dialog-facts>div{padding:14px 17px!important}
+.tour-dialog .tour-dialog-facts span{
+  font-size:10px!important;line-height:1.35;margin-bottom:7px!important;
+}
+.tour-dialog .tour-dialog-facts strong{
+  font-size:clamp(13px,1.15vw,16px)!important;line-height:1.45!important;
+}
+.tour-dialog .tour-dialog-actions{
+  display:flex!important;align-self:flex-start!important;
+  gap:12px!important;margin:0!important;
+}
+.tour-dialog .tour-dialog-actions button{
+  padding:15px 21px!important;font-size:12px!important;min-height:48px;
+}
+.tour-dialog .tour-dialog-disclaimer{
+  font-size:11px!important;line-height:1.45!important;
+  margin:0!important;max-width:70ch;color:#71533c;
+}
+@media (min-width:900px) and (min-height:650px){
+  .tour-dialog{
+    width:min(900px,calc(100vw - 48px),calc((100dvh - 60px)*16/9))!important;
+    height:auto;aspect-ratio:16/9;max-height:calc(100dvh - 60px);
+    overflow-y:auto;
+  }
+  .tour-dialog-panel{min-height:100%!important}
+  .tour-dialog .tour-dialog-close{position:absolute!important;right:16px;top:16px}
+}
+@media(max-width:899px), (max-height:649px){
+ .tour-dialog{
+   width:min(720px,calc(100vw - 24px))!important;
+   aspect-ratio:auto!important;
+   max-height:calc(100dvh - 24px)!important;
+   overflow-y:auto;
+ }
+ .tour-dialog .tour-dialog-close{position:sticky;top:4px;align-self:flex-end;float:none}
+}
+@media(max-width:600px){
+ .tour-dialog{width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important}
+ .tour-dialog-panel{padding:20px!important;gap:16px!important}
+ .tour-dialog h3{font-size:clamp(34px,8.8vw,48px)!important;max-width:100%!important}
+ .tour-dialog .tour-dialog-lead{font-size:16px!important}
+ .tour-dialog .tour-dialog-facts{grid-template-columns:1fr!important;gap:9px!important}
+ .tour-dialog .tour-dialog-facts>div{padding:12px 14px!important}
+ .tour-dialog .tour-dialog-actions{flex-direction:column;width:100%}
+ .tour-dialog .tour-dialog-actions button{width:100%}
+}
