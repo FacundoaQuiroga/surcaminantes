@@ -1,16 +1,18 @@
 /* Local bilingual dictionaries; no external translation service. */
 (() => {
- const dictionary = Object.assign({}, window.SUR_EN_HOME, window.SUR_EN_ARRIVAL, window.SUR_EN_WEATHER, window.SUR_EN_ACTIVITIES);
+ const dictionary = Object.assign(Object.create(null), window.SUR_EN_HOME, window.SUR_EN_ARRIVAL, window.SUR_EN_WEATHER, window.SUR_EN_ACTIVITIES, {'LUN':'MON','MAR':'TUE','MIÉ':'WED','JUE':'THU','VIE':'FRI','SÁB':'SAT','DOM':'SUN','LUN.':'MON','MAR.':'TUE','MIÉ.':'WED','JUE.':'THU','VIE.':'FRI','SÁB.':'SAT','DOM.':'SUN','Equipo de Sur Caminantes':'Sur Caminantes team','Consulta en la web; WhatsApp por configurar':'Enquire on our website; WhatsApp coming soon','Ir a consultas; WhatsApp por configurar':'Go to enquiries; WhatsApp coming soon'});
  const original = new WeakMap();
  const attrs = new WeakMap();
  const isEnglish = () => document.documentElement.lang === 'en';
  const skip = node => node.parentElement?.closest('script,style,svg,[translate="no"],header');
  const translate = value => {
    const key = value.trim();
+   if (!key) return value;
    let result = dictionary[key];
    if (result === undefined) {
      result = key.replace(/^(\d+) recorridos? · (Todas las experiencias|Pueblo|Rural|Nocturna)$/, (_,n,cat) => n+' '+(n==='1'?'trail':'trails')+' · '+({'Todas las experiencias':'All experiences',Pueblo:'Town',Rural:'Countryside',Nocturna:'Night'}[cat]))
       .replace(/\b(dic|ene) (\d{4})\b/g,(_,m,y)=>(m==='dic'?'Dec':'Jan')+' '+y);
+     if (result === key && /^(?:Ver detalles de |Fotografía de )/.test(key)) result=key.replace(/^(Ver detalles de |Fotografía de )(.+?)( en Futaleufú)?$/,(_,p,n,end)=>(p.startsWith('Ver')?'View details for ':'Photograph of ')+(dictionary[n]||n)+(end?' in Futaleufú':''));
      if (result === key && /^\d+% lluvia$/.test(key)) result=key.replace('lluvia','rain');
      if (result === key && / · Viento /.test(key)) result=key.replace(' · Viento ',' · Wind ').replace(/^([^·]+?)\s*·/,(_,s)=>(dictionary[s.trim()]||s.trim())+' ·');
      if (result === key && key.startsWith('Datos estimados ·')) result=key.replace('Datos estimados','Estimated data');
@@ -27,7 +29,7 @@
    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
    let node;
    while((node=walker.nextNode())){
-     if(skip(node)||!node.nodeValue?.trim())continue;
+     if(skip(node)||node.parentElement?.closest('#ip:has(.wd)')||!node.nodeValue?.trim())continue;
      const value=node.nodeValue, prior=original.get(node);
      const source=prior&&value===prior.rendered?prior.source:value;
      const rendered=en?translate(source):source;
@@ -55,6 +57,6 @@
    }
    observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['alt','title','aria-label','placeholder']});
  }
- window.addEventListener('sur-language-change',schedule);
+ window.addEventListener('sur-language-change',()=>{schedule();setTimeout(()=>window.ScrollTrigger?.refresh(),100)});
  apply();
 })();
