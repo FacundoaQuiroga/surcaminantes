@@ -124,13 +124,6 @@ function openTourDetails(id,trigger){
  document.getElementById('tourDialogDates').textContent=t.dates.join(' · ');
  document.getElementById('tourDialogMeeting').textContent=TOUR_MEETING[t.id]||'Por confirmar';
  document.getElementById('tourDialogDifficulty').textContent=t.id==='quila'?'Mayor exigencia; nivel exacto por confirmar':'Por confirmar con el equipo de guías';
- const gallery=document.getElementById('tourDialogGallery');gallery.replaceChildren();
- const captions=['Paisaje del territorio','Entorno natural','Ave del territorio · fotografía ilustrativa'];
- TOUR_MEDIA[t.id].forEach((src,index)=>{
-   const figure=document.createElement('figure');const img=document.createElement('img');
-   img.src=src;img.alt=captions[index]+' (imagen referencial)';img.loading='lazy';
-   figure.append(img,makeTourText('figcaption','',captions[index]));gallery.append(figure);
- });
  updateContactChannels();
  dlg.showModal();
 }
