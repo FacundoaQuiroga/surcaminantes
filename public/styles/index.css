@@ -1780,3 +1780,7 @@ body{overflow-x:clip}
   .idx .route-card[data-id="contemplacion"]>img{object-position:center 95%}
   .idx .route-card[data-id="bandera"]>img{object-position:center 85%}
 }
+
+/* V28 · Separar WhatsApp del CTA de portada sin mover el botón de volver arriba. */
+.floating-tools .float-action.wa{margin-bottom:52px}
+.floating-tools:has(.float-action.up.is-visible) .float-action.wa{margin-bottom:0}
