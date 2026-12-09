@@ -1,0 +1,52 @@
+name: surcaminantes
+services:
+  web:
+    image: surcaminantes/frontend:${SUR_IMAGE_TAG:?Define SUR_IMAGE_TAG with a tested release commit}
+    container_name: surcaminantes-web
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - app
+      - web
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:80/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=web"
+      - "traefik.http.routers.surcaminantes-http.rule=Host(`surcaminantes.cl`) || Host(`www.surcaminantes.cl`)"
+      - "traefik.http.routers.surcaminantes-http.entrypoints=web"
+      - "traefik.http.routers.surcaminantes-http.middlewares=surcaminantes-redirect"
+      - "traefik.http.routers.surcaminantes-http.service=surcaminantes"
+      - "traefik.http.middlewares.surcaminantes-redirect.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.surcaminantes-redirect.redirectscheme.permanent=true"
+      - "traefik.http.routers.surcaminantes.rule=Host(`surcaminantes.cl`) || Host(`www.surcaminantes.cl`)"
+      - "traefik.http.routers.surcaminantes.entrypoints=websecure"
+      - "traefik.http.routers.surcaminantes.tls=true"
+      - "traefik.http.routers.surcaminantes.tls.certresolver=myresolver"
+      - "traefik.http.routers.surcaminantes.service=surcaminantes"
+      - "traefik.http.routers.surcaminantes.middlewares=surcaminantes-canonical"
+      - "traefik.http.middlewares.surcaminantes-canonical.redirectregex.regex=^https://www\\.surcaminantes\\.cl/(.*)"
+      - "traefik.http.middlewares.surcaminantes-canonical.redirectregex.replacement=https://surcaminantes.cl/$$${1}"
+      - "traefik.http.middlewares.surcaminantes-canonical.redirectregex.permanent=true"
+      - "traefik.http.services.surcaminantes.loadbalancer.server.port=80"
+networks:
+  app:
+    driver: bridge
+  web:
+    external: true
+    name: web
