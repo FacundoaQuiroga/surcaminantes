@@ -7,7 +7,7 @@
   </div>
   <div class="landing-hero-foot">
     <span>DESCUBRE FUTALEUFÚ A TU RITMO</span>
-    <a href="#tours">EXPLORAR EXPERIENCIAS <span aria-hidden="true">↗</span></a>
+    <a href="#experiencias">EXPLORAR EXPERIENCIAS <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 </template>
