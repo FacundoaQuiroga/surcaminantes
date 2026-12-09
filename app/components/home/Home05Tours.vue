@@ -1,7 +1,7 @@
 <template>
 <section aria-labelledby="tours-title" class="sec idx" id="tours">
 <span class="k g">02 — Experiencias y recorridos</span>
-<div class="section-head"><h2 class="slab-title" id="tours-title">Elige tu<br/><em>experiencia</em></h2>
+<div class="section-head" id="experiencias"><h2 class="slab-title" id="tours-title">Elige tu<br/><em>experiencia</em></h2>
 <p>Conoce nuestros recorridos de marcha blanca. Puedes explorar las siete experiencias o seleccionar una categoría: Pueblo, Rural y Nocturna.</p></div>
 <div aria-label="Filtrar experiencias por tipo de recorrido" class="category-grid">
 <button aria-pressed="false" class="category-tile" data-category="pueblo" type="button">
