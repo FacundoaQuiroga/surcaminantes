@@ -5,17 +5,17 @@
 <p>Conoce nuestros recorridos de marcha blanca. Puedes explorar las siete experiencias o seleccionar una categoría: Pueblo, Rural y Nocturna.</p></div>
 <div aria-label="Filtrar experiencias por tipo de recorrido" class="category-grid">
 <button aria-pressed="false" class="category-tile" data-category="pueblo" type="button">
-  <span class="cat-bg" style="background-image:url('/assets/images/user/forest-path.webp')"></span>
+  <span class="cat-bg" style="background-image:url('/assets/images/web-optimizadas/Sendero%20R%C3%ADo%20Espol%C3%B3n/_DSC3878.jpg')"></span>
   <span class="num">01 / CAMINATAS CERCANAS</span>
   <span><strong>PUEBLO</strong><small>Senderos próximos a Futaleufú, para caminar entre paisajes y descubrir historias locales sin grandes traslados.</small><span class="cat-cta">VER RECORRIDOS DEL PUEBLO ↗</span></span>
 </button>
 <button aria-pressed="false" class="category-tile" data-category="rural" type="button">
-  <span class="cat-bg" style="background-image:url('/assets/images/user/hillside-photo.webp')"></span>
+  <span class="cat-bg" style="background-image:url('/assets/images/web-optimizadas/Miradores%20Garc%C3%ADa/_DSC3870.jpg')"></span>
   <span class="num">02 / NATURALEZA Y CAMINOS</span>
   <span><strong>RURAL</strong><small>Rutas más apartadas, vistas de montaña y caminos rodeados de bosque nativo; requieren mayor planificación.</small><span class="cat-cta">VER RECORRIDOS RURALES ↗</span></span>
 </button>
 <button aria-pressed="false" class="category-tile" data-category="nocturna" type="button">
-  <span class="cat-bg" style="background-image:url('/assets/images/user/owl.webp')"></span>
+  <span class="cat-bg" style="background-image:url('/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3587.jpg')"></span>
   <span class="num">03 / DESPUÉS DEL ATARDECER</span>
   <span><strong>NOCTURNA</strong><small>Caminar con otra perspectiva: relatos, miradores y paisajes nocturnos de la Patagonia.</small><span class="cat-cta">VER RECORRIDOS NOCTURNOS ↗</span></span>
 </button>
