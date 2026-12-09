@@ -1774,3 +1774,9 @@ body{overflow-x:clip}
   .idx .route-card--compact .route-copy{padding:17px 19px;gap:7px}
   .idx .route-card--compact .route-open{margin-top:4px}
 }
+
+/* V28 · Encuadre individual de experiencias en celular. */
+@media (max-width:540px) {
+  .idx .route-card[data-id="contemplacion"]>img{object-position:center 95%}
+  .idx .route-card[data-id="bandera"]>img{object-position:center 85%}
+}
