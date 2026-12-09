@@ -1678,3 +1678,30 @@ body{overflow-x:clip}
   .tour-dialog .tour-dialog-facts strong{font-size:15px!important}
   .tour-dialog .tour-dialog-disclaimer{font-size:11px!important}
 }
+
+
+/* Tipografía de la cabecera de Experiencias.
+   The Silver Edition se usará cuando esté disponible en el equipo o incorporada
+   como fuente web autorizada. Mientras tanto, Instrument Serif es el respaldo. */
+.idx .section-head #tours-title{
+ font-family:Impact,'Arial Narrow',sans-serif!important;
+ font-weight:400!important;
+ font-style:normal!important;
+ letter-spacing:-.035em!important;
+ line-height:.94!important;
+ text-transform:uppercase!important;
+}
+.idx .section-head #tours-title em{
+ display:inline-block;
+ font-family:'The Silver Edition','Instrument Serif',Georgia,serif!important;
+ font-weight:400!important;
+ font-style:normal!important;
+ letter-spacing:-.035em!important;
+ text-transform:none!important;
+ font-size:.88em!important;
+ line-height:1.08!important;
+}
+@media(max-width:650px){
+ .idx .section-head #tours-title{font-size:clamp(57px,12vw,96px)!important}
+ .idx .section-head #tours-title em{font-size:.91em!important}
+}
