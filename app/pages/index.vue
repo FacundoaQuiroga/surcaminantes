@@ -76,7 +76,6 @@ useLegacyScripts([
   "/legacy/index-01.js",
   "/legacy/index-02.js",
   "/legacy/index-03.js",
-  "/legacy/index-04.js",
   "/legacy/index-05.js"
 ])
 </script>
@@ -87,8 +86,8 @@ useLegacyScripts([
     <Home01Hero />
     <Home02Mq />
     <Home03Sec />
-    <Home04Fotografia />
     <Home05Tours />
+    <Home04Fotografia />
     <Home06RiverTeaser />
     <Home07Bosque />
     <Home08Chap />
