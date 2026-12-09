@@ -1705,3 +1705,72 @@ body{overflow-x:clip}
  .idx .section-head #tours-title{font-size:clamp(57px,12vw,96px)!important}
  .idx .section-head #tours-title em{font-size:.91em!important}
 }
+
+
+/* V28 · Experiencias: tarjetas más bajas y fotografías de encuadre cuadrado.
+   Altura explícita evita que la imagen vertical estire las filas del grid. */
+@media (min-width: 761px) {
+  .idx .route-card.route-card--compact {
+    grid-template-columns:minmax(0,31%) minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
+    height:238px;
+    min-height:0;
+    max-height:238px;
+  }
+  .idx .route-card--compact>img {
+    height:100%;width:100%;min-height:0;min-width:0;
+    align-self:stretch;object-fit:cover;
+  }
+  .idx .route-card--compact .route-copy {
+    min-height:0;padding:18px 21px;gap:7px;
+  }
+  .idx .route-card--compact .route-copy h3 {
+    font-size:clamp(25px,2.15vw,34px);
+    line-height:1.02;
+  }
+  .idx .route-card--compact .route-teaser {font-size:12px;line-height:1.35}
+  .idx .route-card--compact .route-open {
+    min-height:50px;padding-top:0;font-size:10px;
+  }
+  .idx .route-card--compact .route-open-arrow {
+    flex:0 0 50px;width:50px;height:50px;font-size:27px;
+  }
+}
+@media (min-width:761px) and (max-width:1150px) {
+  .idx .route-card.route-card--compact {
+    grid-template-columns:220px minmax(0,1fr);
+    height:230px;max-height:230px;
+  }
+}
+@media (min-width:541px) and (max-width:760px) {
+  .idx .route-card.route-card--compact {
+    grid-template-columns:210px minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
+    height:225px;min-height:0;max-height:225px;
+  }
+  .idx .route-card--compact>img {
+    height:100%;width:100%;min-height:0;object-fit:cover;
+  }
+  .idx .route-card--compact .route-copy{min-height:0;padding:17px;gap:7px}
+  .idx .route-card--compact .route-copy h3{font-size:clamp(24px,4vw,32px)}
+  .idx .route-card--compact .route-open{min-height:48px}
+  .idx .route-card--compact .route-open-arrow{
+    flex:0 0 48px;width:48px;height:48px;font-size:26px
+  }
+}
+/* Fotografía de cada ruta: altura y anchura próximas al cuadrado.
+   El recorte conserva los elementos más relevantes de las originales verticales. */
+.idx .route-card[data-id="espolon"]>img{object-position:center 70%}
+.idx .route-card[data-id="garcia"]>img{object-position:55% 66%}
+@media (max-width:540px) {
+  /* En celular la foto panorámica mantiene una tarjeta compacta y legible. */
+  .idx .route-card.route-card--compact{
+    height:auto;min-height:0;max-height:none;
+  }
+  .idx .route-card--compact>img{
+    width:100%;height:auto;aspect-ratio:16/9;
+    object-fit:cover;min-height:0;
+  }
+  .idx .route-card--compact .route-copy{padding:17px 19px;gap:7px}
+  .idx .route-card--compact .route-open{margin-top:4px}
+}
