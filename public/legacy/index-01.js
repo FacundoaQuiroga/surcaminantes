@@ -35,11 +35,10 @@ const TOURS = [
   'Ruta rural de mayor intensidad. Punto de encuentro propuesto en Plaza de Futaleufú, Oficina de Turismo.','montanas.jpg',['1 ene 2027'])
 ];
 const DESCRIPTIONS = {
- pueblo:'Caminatas cercanas a Futaleufú: Sendero Río Espolón y Cerro de la Bandera.',
- rural:'Rutas rurales de marcha blanca: Miradores García y Quila Seca.',
- nocturna:'Salidas nocturnas de marcha blanca: Cementerio, Copa del Agua y Cerro de la Bandera.',
- todas:'Las siete experiencias de la marcha blanca, según el calendario del Excel.'
-
+ pueblo:'Senderos próximos al pueblo, para conocer sus paisajes e historias caminando.',
+ rural:'Rutas de bosque y montaña en sectores apartados, para vivir una jornada de exploración.',
+ nocturna:'Recorridos al anochecer para descubrir relatos, miradores y otra mirada de Futaleufú.',
+ todas:'Conoce las siete experiencias propuestas para nuestra marcha blanca en Futaleufú.'
 };
 let selectedTour='';
 const resolved={...FALLBACK};
@@ -176,18 +175,33 @@ function filterTours(cat){
  activeCategory=cat;
  const matched=[...document.querySelectorAll('.route-card')].filter(el=>cat==='todas'||el.dataset.cat===cat);
  document.querySelectorAll('.route-card').forEach(el=>{el.hidden=!(cat==='todas'||el.dataset.cat===cat)});
- document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.filter===cat)));
- document.querySelectorAll('[data-category]').forEach(el=>{const active=el.dataset.category===cat;el.setAttribute('aria-pressed',String(active));el.classList.toggle('is-active',active)});
+ document.querySelectorAll('[data-category]').forEach(el=>{
+   const active=el.dataset.category===cat;
+   el.setAttribute('aria-pressed',String(active));
+   el.classList.toggle('is-active',active);
+ });
+ const reset=document.getElementById('resetTours');
+ if(reset)reset.setAttribute('aria-pressed',String(cat==='todas'));
  document.getElementById('filterDescription').textContent=DESCRIPTIONS[cat];
  document.getElementById('filterCount').textContent=`${matched.length} ${matched.length===1?'recorrido':'recorridos'} · ${cat==='todas'?'Todas las experiencias':({pueblo:'Pueblo',rural:'Rural',nocturna:'Nocturna'}[cat])}`;
+}
+function scrollToTourResults(){
+ const target=document.getElementById('tourFilterIntro');
+ if(!target)return;
+ target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 
 function initUI(){
  initPhotos();renderTours();filterTours('todas');
- document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>filterTours(btn.dataset.filter)));
  document.querySelectorAll('[data-category]').forEach(btn=>btn.addEventListener('click',()=>{
-  filterTours(btn.dataset.category);document.getElementById('list').scrollIntoView({behavior:'smooth',block:'start'});
+   filterTours(btn.dataset.category);
+   scrollToTourResults();
  }));
+ const reset=document.getElementById('resetTours');
+ if(reset)reset.addEventListener('click',()=>{
+   filterTours('todas');
+   scrollToTourResults();
+ });
  const menu=document.getElementById('menu'),head=document.getElementById('header');
  menu.addEventListener('click',()=>{const open=head.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open))});
  document.querySelectorAll('#mainnav a').forEach(a=>a.addEventListener('click',()=>{head.classList.remove('is-open');menu.setAttribute('aria-expanded','false')}));
