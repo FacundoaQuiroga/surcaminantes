@@ -4,5 +4,5 @@
 // Por seguridad no inventamos destinos; los botones sin contacto configurado estarán deshabilitados.
 window.SUR_CONFIG = {
   whatsappNumber: '',
-  contactEmail: ''
+  contactEmail: 'surcaminantes@gmail.com'
 };
