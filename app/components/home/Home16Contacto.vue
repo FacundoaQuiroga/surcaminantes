@@ -15,7 +15,7 @@
     <button id="contactWhatsApp" type="button" disabled>ESCRIBIR POR WHATSAPP ↗</button>
     <button id="contactEmail" type="button" disabled>ENVIAR UN CORREO ↗</button>
    </div>
-   <span aria-live="polite" class="feedback" id="contactAvailability">Los canales de contacto se habilitarán cuando configuremos el WhatsApp y correo comercial.</span>
+   <span aria-live="polite" class="feedback" id="contactAvailability">Puedes consultar por correo electrónico. WhatsApp estará disponible próximamente.</span>
   </div>
  </div>
  <p class="fineprint">Cupos limitados: máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación.</p>
