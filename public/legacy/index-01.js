@@ -136,6 +136,7 @@ function whatsappNumber(){
  return String(window.SUR_CONFIG?.whatsappNumber||'').replace(/\D/g,'');
 }
 function whatsappMessage(t){
+ if(document.documentElement.lang==='en'){const name=t?(window.SUR_TRANSLATE?.(t.name)||t.name):'your hikes';return `Hello, Sur Caminantes. I am interested in ${name}. Could you please tell me about availability, dates, prices and what is included? Thank you.`;}
  const title=t?`la experiencia ${t.name}`:'las caminatas de Sur Caminantes';
  return `Hola, Sur Caminantes. Me interesa ${title}. ¿Me pueden informar sobre disponibilidad, fechas, valor y qué incluye la salida? Gracias.`;
 }
@@ -164,7 +165,8 @@ function consultWhatsApp(id){
 function consultEmail(id){
  const email=contactEmail();if(!email){updateContactChannels();return;}
  const t=TOURS.find(x=>x.id===id);
- const subject=t?`Consulta · ${t.name} · Sur Caminantes`:'Consulta · Sur Caminantes';
+ const prefix=document.documentElement.lang==='en'?'Enquiry':'Consulta';
+ const subject=t?`${prefix} · ${window.SUR_TRANSLATE?.(t.name)||t.name} · Sur Caminantes`:`${prefix} · Sur Caminantes`;
  const link=`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(whatsappMessage(t))}`;
  window.location.href=link;
 }
