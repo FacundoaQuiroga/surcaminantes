@@ -15,5 +15,5 @@
 
 <script setup lang="ts">
 // Public assets are served directly, not imported as Vite modules.
-const teamArtwork = '/assets/images/fotografias-web/Sur%20Caminantes/_DSC4861.jpg'
+const teamArtwork = '/assets/images/fotografias-web/Sur%20Caminantes/equipo.webp'
 </script>
