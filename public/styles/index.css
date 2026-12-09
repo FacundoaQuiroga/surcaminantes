@@ -1789,7 +1789,7 @@ body{overflow-x:clip}
 #experiencias{scroll-margin-top:12px}
 #tours{scroll-margin-top:0}
 .team-about .team-about-visual{margin:0 auto;width:100%;max-width:1180px}
-.team-about .team-about-visual img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center bottom;border-radius:12px}
+.team-about .team-about-visual img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:50% 35%;border-radius:12px}
 .team-about .team-about-members{max-width:1180px;margin:30px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .team-about .team-about-members>div{border-top:1px solid var(--line);padding:16px 0}
 .team-about .team-about-members h3{font-size:clamp(24px,3vw,42px);line-height:1.1}
