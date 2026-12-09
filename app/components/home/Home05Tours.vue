@@ -37,14 +37,11 @@
       <div><span>Fechas propuestas</span><strong id="tourDialogDates"></strong></div>
       <div><span>Grupo</span><strong>Cupos limitados · máximo 12 personas</strong></div>
     </div>
-    <h4>Postales del territorio</h4>
-    <div class="tour-dialog-gallery" id="tourDialogGallery"></div>
-    <p class="tour-dialog-disclaimer">Imágenes ilustrativas del territorio, no necesariamente del recorrido. La fotografía de aves es referencial y no garantiza avistamientos. Dificultad, fechas y servicios se confirman con el equipo.</p>
     <div class="tour-dialog-actions">
       <button id="tourDialogWhatsapp" type="button">Consultar por WhatsApp ↗</button>
       <button id="tourDialogEmail" type="button">Consultar por correo ↗</button>
     </div>
-    <p class="tour-dialog-disclaimer">Los canales se habilitan cuando se configura el contacto comercial de Sur Caminantes.</p>
+    <p class="tour-dialog-disclaimer">Fechas, dificultad y servicios sujetos a confirmación. Los canales de contacto se habilitarán al configurar los datos comerciales.</p>
   </div>
 </dialog>
 <p class="note">Marcha blanca: cupos limitados, máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación. Consulta por WhatsApp el valor y los servicios incluidos en cada experiencia.</p>
