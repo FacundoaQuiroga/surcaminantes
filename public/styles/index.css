@@ -1515,3 +1515,20 @@ body{overflow-x:clip}
  .cta .inquiry-actions{grid-template-columns:1fr}
  .cta .inquiry{padding:20px}
 }
+
+
+/* Contacto orientado a consultas, no a reserva. */
+.cta .inquiry-kicker{
+ display:block;color:#e5a519;font:800 10px/1.4 var(--b);
+ letter-spacing:.14em;
+}
+.cta .inquiry-help{
+ font:500 12px/1.5 var(--b)!important;
+ color:#f1dcb8!important;max-width:none;margin:-4px 0 4px;
+}
+.cta .inquiry-actions button:disabled{
+ opacity:.5;cursor:not-allowed;filter:saturate(.4);
+}
+.cta .inquiry-actions button:focus-visible,
+.idx .filter-reset:focus-visible{outline:2px solid #e5a519;outline-offset:3px}
+#tours,#contacto{scroll-margin-top:100px}
