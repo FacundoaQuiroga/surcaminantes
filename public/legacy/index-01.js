@@ -14,25 +14,25 @@ const STORY_PHOTOS = [
 const FALLBACK = { hero: PHOTOS.hero, c1: PHOTOS.c1, c2: PHOTOS.c2, c3: PHOTOS.c3 };
 // Fuente: hoja "Marcha blanca dic" de Planes Turismo Definitivo ctm(2).xlsx.
 // Fechas y cupos sujetos a confirmación; no se muestran precios en el sitio.
-// La salida de Quila Seca está programada en el Excel para enero de 2027.
-const tour = (id,name,cat,tag,description,photo,dates=[])=>({
- id,name,cat,tag,description,photo,dates
+
+const tour = (id,name,cat,tag,description,photo)=>({
+ id,name,cat,tag,description,photo
 });
 const TOURS = [
- tour('terror','Historias en el Cementerio','nocturna','NOCTURNA · RELATOS',
-  'Caminata nocturna con relatos locales. Inicio en la Plaza de Futaleufú y una pausa junto al Puente Gelvez.','valle.jpg',['11 dic 2026']),
  tour('espolon','Sendero Río Espolón','pueblo','PUEBLO · SENDERO',
-  'Caminata por el sector del Río Espolón, desde el mirador de la población, con una comida preparada durante la jornada.','rio.jpg',['12 dic 2026','25 dic 2026']),
+  'Caminata por el sector del Río Espolón, desde el mirador de la población, con una comida preparada durante la jornada.','rio.jpg'),
+ tour('terror','Historias en el Cementerio','nocturna','NOCTURNA · RELATOS',
+  'Caminata nocturna con relatos locales. Inicio en la Plaza de Futaleufú y una pausa junto al Puente Gelvez.','valle.jpg'),
  tour('garcia','Miradores García','rural','RURAL · MIRADORES',
-  'Ruta rural de miradores. Salida desde la Plaza de Futaleufú, con transporte de regreso y tortillas con acompañamientos.','montanas.jpg',['13 dic 2026','20 dic 2026','27 dic 2026']),
+  'Ruta rural de miradores. Salida desde la Plaza de Futaleufú, con transporte de regreso y tortillas con acompañamientos.','montanas.jpg'),
  tour('contemplacion','Copa del Agua · Nocturna','nocturna','NOCTURNA · MIRADOR',
-  'Caminata nocturna desde Laguna Espejo hacia Copa del Agua, con colación y bebidas calientes.','montanas.jpg',['18 dic 2026','26 dic 2026']),
+  'Caminata nocturna desde Laguna Espejo hacia Copa del Agua, con colación y bebidas calientes.','montanas.jpg'),
  tour('bandera','Cerro de la Bandera','pueblo','PUEBLO · CERRO',
-  'Caminata diurna desde el sector del gimnasio escolar de Futaleufú, con vistas del valle y una colación.','laguna.jpg',['19 dic 2026']),
+  'Caminata diurna desde el sector del gimnasio escolar de Futaleufú, con vistas del valle y una colación.','laguna.jpg'),
  tour('bandera_nocturna','Cerro de la Bandera · Nocturna','nocturna','NOCTURNA · CERRO',
-  'Salida nocturna desde el sector del gimnasio escolar, con una propuesta de tablas y charcutería.','montanas.jpg',['26 dic 2026']),
+  'Salida nocturna desde el sector del gimnasio escolar, con una propuesta de tablas y charcutería.','montanas.jpg'),
  tour('quila','Quila Seca','rural','RURAL · SENDERO',
-  'Ruta rural de mayor intensidad. Punto de encuentro propuesto en Plaza de Futaleufú, Oficina de Turismo.','montanas.jpg',['1 ene 2027'])
+  'Ruta rural de mayor intensidad. Punto de encuentro propuesto en Plaza de Futaleufú, Oficina de Turismo.','montanas.jpg')
 ];
 const DESCRIPTIONS = {
  pueblo:'Senderos próximos al pueblo, para conocer sus paisajes e historias caminando.',
@@ -125,7 +125,7 @@ function openTourDetails(id,trigger){
  document.getElementById('tourDialogCategory').textContent=t.tag;
  document.getElementById('tourDialogTitle').textContent=t.name;
  document.getElementById('tourDialogDescription').textContent=t.description;
- document.getElementById('tourDialogDates').textContent=t.dates.join(' · ');
+
  document.getElementById('tourDialogMeeting').textContent=TOUR_MEETING[t.id]||'Por confirmar';
  document.getElementById('tourDialogDifficulty').textContent=t.id==='quila'?'Mayor exigencia; nivel exacto por confirmar':'Por confirmar con el equipo de guías';
  updateContactChannels();
@@ -136,9 +136,9 @@ function whatsappNumber(){
  return String(window.SUR_CONFIG?.whatsappNumber||'').replace(/\D/g,'');
 }
 function whatsappMessage(t){
- if(document.documentElement.lang==='en'){const name=t?(window.SUR_TRANSLATE?.(t.name)||t.name):'your hikes';return `Hello, Sur Caminantes. I am interested in ${name}. Could you please tell me about availability, dates, prices and what is included? Thank you.`;}
- const title=t?`la experiencia ${t.name}`:'las caminatas de Sur Caminantes';
- return `Hola, Sur Caminantes. Me interesa ${title}. ¿Me pueden informar sobre disponibilidad, fechas, valor y qué incluye la salida? Gracias.`;
+ const en=document.documentElement.lang==='en';
+ const name=t?(en?(window.SUR_TRANSLATE?.(t.name)||t.name):t.name):'';
+ return en?(t?`Hello! I would like more information about the ${name} tour and its availability.`:'Hello! I would like more information about Sur Caminantes tours and experiences in Futaleufú.'):(t?`¡Hola! Me gustaría recibir más información sobre el tour ${name} y conocer su disponibilidad.`:'¡Hola! Me gustaría recibir más información sobre los tours y experiencias de Sur Caminantes en Futaleufú.');
 }
 function contactEmail(){
  const value=String(window.SUR_CONFIG?.contactEmail||'').trim();
