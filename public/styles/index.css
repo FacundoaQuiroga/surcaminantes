@@ -1814,3 +1814,8 @@ body{overflow-x:clip}
 .landing-hero #landing-title{display:flex;justify-content:center;align-items:center;width:100%;margin:0;line-height:1;max-width:100%}
 .landing-hero .landing-logo{display:block;width:min(760px,78vw);height:auto;max-height:49svh;object-fit:contain;filter:drop-shadow(0 4px 16px #0005)}
 @media(max-width:760px){.landing-hero .landing-logo{width:min(440px,86vw);max-height:38svh}}
+
+/* Future rural experiences are informational, not bookable. */
+.idx .route-card--future{cursor:default}
+.idx .route-card--future .route-status{color:#e5a519!important;font-weight:800;letter-spacing:.05em;margin-top:8px}
+.idx .route-card--future:hover{transform:none}
