@@ -2,7 +2,7 @@
 <section aria-labelledby="tours-title" class="sec idx" id="tours">
 
 <div class="section-head" id="experiencias"><h2 class="slab-title" id="tours-title">Elige tu<br/><em>experiencia</em></h2>
-<p>Conoce nuestros recorridos de marcha blanca. Puedes explorar las siete experiencias o seleccionar una categoría: Pueblo, Rural y Nocturna.</p></div>
+<p>Conoce nuestros recorridos de marcha blanca. Puedes explorar las seis experiencias o seleccionar una categoría: Pueblo, Rural y Nocturna.</p></div>
 <div aria-label="Filtrar experiencias por tipo de recorrido" class="category-grid">
 <button aria-pressed="false" class="category-tile" data-category="pueblo" type="button">
   <span class="cat-bg" style="background-image:url('/assets/images/web-optimizadas/Cerro%20Bandera/_DSC3888.jpg');background-position:75% 100%;background-size:cover"></span>
@@ -21,8 +21,8 @@
 </button>
 </div>
 <div class="filter-intro" id="tourFilterIntro">
-  <div><p id="filterDescription">Conoce las siete experiencias propuestas para nuestra marcha blanca en Futaleufú.</p><span id="filterCount">7 recorridos · Todas las experiencias</span></div>
-  <button class="filter-reset" id="resetTours" type="button">VER LOS 7 RECORRIDOS <span aria-hidden="true">↗</span></button>
+  <div><p id="filterDescription">Conoce las siete experiencias propuestas para nuestra marcha blanca en Futaleufú.</p><span id="filterCount">6 recorridos · Todas las experiencias</span></div>
+  <button class="filter-reset" id="resetTours" type="button">VER LOS 6 RECORRIDOS <span aria-hidden="true">↗</span></button>
 </div>
 <div class="list route-grid" id="list"></div>
 <dialog class="tour-dialog" id="tourDialog" aria-labelledby="tourDialogTitle">
