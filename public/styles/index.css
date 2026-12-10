@@ -1803,3 +1803,9 @@ body{overflow-x:clip}
 /* Refined intro and readable FAQ on the light background. */
 .intro p{font-size:clamp(26px,3.2vw,48px)!important;line-height:1.18!important}
 .faq details[open] p,.faq details[open] p *{color:#3b2415!important}
+
+/* Intro without its former numbered eyebrow column. */
+.intro{display:block!important;grid-template-columns:none!important;padding-block:clamp(55px,8vw,115px)!important}
+.intro #ip{width:100%;max-width:1120px;margin-inline:auto;text-align:center;text-wrap:balance;font-size:clamp(26px,3.2vw,48px)!important;line-height:1.2!important}
+.intro #ip .wd{margin-right:0}
+@media(max-width:760px){.intro #ip{font-size:clamp(26px,6.4vw,34px)!important}}
