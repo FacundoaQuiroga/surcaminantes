@@ -30,15 +30,13 @@ const TOURS = [
  tour('bandera','Cerro de la Bandera','pueblo','PUEBLO · CERRO',
   'Caminata diurna desde el sector del gimnasio escolar de Futaleufú, con vistas del valle y una colación.','laguna.jpg'),
  tour('bandera_nocturna','Cerro de la Bandera · Nocturna','nocturna','NOCTURNA · CERRO',
-  'Salida nocturna desde el sector del gimnasio escolar, con una propuesta de tablas y charcutería.','montanas.jpg'),
- tour('quila','Quila Seca','rural','RURAL · SENDERO',
-  'Ruta rural de mayor intensidad. Punto de encuentro propuesto en Plaza de Futaleufú, Oficina de Turismo.','montanas.jpg')
+  'Salida nocturna desde el sector del gimnasio escolar, con una propuesta de tablas y charcutería.','montanas.jpg')
 ];
 const DESCRIPTIONS = {
  pueblo:'Senderos próximos al pueblo, para conocer sus paisajes e historias caminando.',
  rural:'Rutas de bosque y montaña en sectores apartados, para vivir una jornada de exploración.',
  nocturna:'Recorridos al anochecer para descubrir relatos, miradores y otra mirada de Futaleufú.',
- todas:'Conoce las siete experiencias propuestas para nuestra marcha blanca en Futaleufú.'
+ todas:'Conoce las seis experiencias propuestas para nuestra marcha blanca en Futaleufú.'
 };
 let selectedTour='';
 const resolved={...FALLBACK};
@@ -65,8 +63,7 @@ const TOUR_MEDIA = {
  espolon:[photo('Sendero Río Espolón','_DSC3880.jpg'),photo('Sendero Río Espolón','_DSC3882.jpg')],
  garcia:[photo('Miradores García','_DSC3872.jpg'),photo('Miradores García','_DSC3870.jpg')],
  contemplacion:[photo('Fotos Nocturnas','_DSC3599.jpg'),photo('Fotos Nocturnas','_DSC3606.jpg')],
- terror:[photo('Fotos Nocturnas','_DSC3587.jpg'),photo('Fotos Nocturnas','_DSC3585.jpg')],
- quila:[photo('Quila Seca','_DSC1579.jpg'),photo('Quila Seca','_DSC1582.jpg')]
+ terror:[photo('Fotos Nocturnas','_DSC3587.jpg'),photo('Fotos Nocturnas','_DSC3585.jpg')]
 };
 
 const TOUR_SUMMARIES = {
@@ -75,8 +72,7 @@ const TOUR_SUMMARIES = {
  garcia:'Miradores y paisaje rural de Futaleufú.',
  contemplacion:'Una mirada nocturna desde el mirador.',
  bandera:'Una caminata para mirar el valle desde arriba.',
- bandera_nocturna:'Cerro de la Bandera al anochecer.',
- quila:'Una ruta rural de mayor intensidad.'
+ bandera_nocturna:'Cerro de la Bandera al anochecer.'
 };
 const TOUR_MEETING = {
  terror:'Plaza de Futaleufú',
@@ -84,8 +80,7 @@ const TOUR_MEETING = {
  garcia:'Plaza de Futaleufú',
  contemplacion:'Laguna Espejo',
  bandera:'Exterior del gimnasio escolar de Futaleufú',
- bandera_nocturna:'Exterior del gimnasio escolar de Futaleufú',
- quila:'Plaza de Futaleufú · Oficina de Turismo'
+ bandera_nocturna:'Exterior del gimnasio escolar de Futaleufú'
 };
 let lastTourTrigger=null;
 function makeTourText(tag,cls,value){
@@ -110,11 +105,19 @@ function renderTours(){
    content.append(tag,name,summary,label,open);card.append(image,content);container.append(card);
  });
  // Keep desktop interleaving, but move daytime tours first on narrow screens.
+ const future=document.createElement('article');
+ future.className='route-card route-card--compact route-card--future';
+ future.dataset.cat='rural';future.dataset.id='future-rural';
+ const futureImg=document.createElement('img');futureImg.loading='lazy';futureImg.decoding='async';futureImg.src=photo('Miradores García','_DSC3869.jpg');futureImg.alt='Paisaje rural de Futaleufú';
+ const futureCopy=document.createElement('div');futureCopy.className='route-copy';
+ futureCopy.append(makeTourText('span','route-tag',"RURAL · PRÓXIMAMENTE"),makeTourText('h3','',"Nuevas rutas rurales"),makeTourText('p','route-teaser',"Estamos preparando senderos más alejados, caminatas de mayor duración y una conexión más profunda con la naturaleza de Futaleufú."),makeTourText('span','route-status',"Próximamente · En preparación"));
+ future.append(futureImg,futureCopy);container.append(future);
  const mobileTours=window.matchMedia('(max-width: 760px)');
  function arrangeTourCards(){
    const cards=new Map(Array.from(container.children).map(card=>[card.dataset.id,card]));
    const ordered=mobileTours.matches?[...TOURS.filter(t=>t.cat!=='nocturna'),...TOURS.filter(t=>t.cat==='nocturna')]:TOURS;
    ordered.forEach(t=>{const card=cards.get(t.id);if(card)container.append(card)});
+   container.append(future);
  }
  arrangeTourCards();
  mobileTours.addEventListener('change',arrangeTourCards);
@@ -136,7 +139,7 @@ function openTourDetails(id,trigger){
  document.getElementById('tourDialogDescription').textContent=t.description;
 
  document.getElementById('tourDialogMeeting').textContent=TOUR_MEETING[t.id]||'Por confirmar';
- document.getElementById('tourDialogDifficulty').textContent=t.id==='quila'?'Mayor exigencia; nivel exacto por confirmar':'Por confirmar con el equipo de guías';
+ document.getElementById('tourDialogDifficulty').textContent='Por confirmar con el equipo de guías';
  updateContactChannels();
  dlg.showModal();
 }
@@ -181,7 +184,7 @@ function consultEmail(id){
 }
 function filterTours(cat){
  activeCategory=cat;
- const matched=[...document.querySelectorAll('.route-card')].filter(el=>cat==='todas'||el.dataset.cat===cat);
+ const matched=[...document.querySelectorAll('.route-card:not(.route-card--future)')].filter(el=>cat==='todas'||el.dataset.cat===cat);
  document.querySelectorAll('.route-card').forEach(el=>{el.hidden=!(cat==='todas'||el.dataset.cat===cat)});
  document.querySelectorAll('[data-category]').forEach(el=>{
    const active=el.dataset.category===cat;
