@@ -1799,3 +1799,7 @@ body{overflow-x:clip}
  .team-about .team-about-members{grid-template-columns:1fr;gap:0;margin-top:20px}
  .team-about .team-about-visual img{border-radius:8px}
 }
+
+/* Refined intro and readable FAQ on the light background. */
+.intro p{font-size:clamp(26px,3.2vw,48px)!important;line-height:1.18!important}
+.faq details[open] p,.faq details[open] p *{color:#3b2415!important}
