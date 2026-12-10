@@ -10,7 +10,7 @@
    <select id="inquiryTour">
     <option value="" selected>Quiero orientación</option>
    </select>
-   <p class="inquiry-help">Puedes dejar «Quiero orientación» o elegir uno de nuestros siete recorridos.</p>
+   <p class="inquiry-help">Puedes dejar «Quiero orientación» o elegir uno de nuestros seis recorridos.</p>
    <div class="inquiry-actions">
     <button id="contactWhatsApp" type="button" disabled>ESCRIBIR POR WHATSAPP ↗</button>
     <button id="contactEmail" type="button" disabled>ENVIAR UN CORREO ↗</button>
