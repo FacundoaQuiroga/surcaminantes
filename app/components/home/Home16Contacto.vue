@@ -3,7 +3,7 @@
  <span class="k">07 — Planifiquemos tu próxima salida</span>
  <h2 id="cta-title"><span class="ln"><span>¿CAMINAMOS<span class="it" style="font-size:.58em">?</span></span></span></h2>
  <div class="r">
-  <p>¿Quieres saber qué recorrido elegir? Te orientamos según tus intereses, las fechas propuestas y los cupos disponibles.</p>
+  <p>¿Quieres saber qué recorrido elegir? Te orientamos según tus intereses, la disponibilidad y los cupos disponibles.</p>
   <div class="inquiry">
    <span class="inquiry-kicker">HABLEMOS DE TU PRÓXIMA EXPERIENCIA</span>
    <label for="inquiryTour">¿En qué podemos ayudarte?</label>
@@ -15,7 +15,7 @@
     <button id="contactWhatsApp" type="button" disabled>ESCRIBIR POR WHATSAPP ↗</button>
     <button id="contactEmail" type="button" disabled>ENVIAR UN CORREO ↗</button>
    </div>
-   <span aria-live="polite" class="feedback" id="contactAvailability">Puedes consultar por correo electrónico. WhatsApp estará disponible próximamente.</span>
+   <span aria-live="polite" class="feedback" id="contactAvailability">Selecciona una experiencia y envía tu consulta directamente.</span>
   </div>
  </div>
  <p class="fineprint">Cupos limitados: máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación.</p>
