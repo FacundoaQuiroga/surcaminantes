@@ -5,7 +5,7 @@
 <p>Conoce nuestros recorridos de marcha blanca. Puedes explorar las siete experiencias o seleccionar una categoría: Pueblo, Rural y Nocturna.</p></div>
 <div aria-label="Filtrar experiencias por tipo de recorrido" class="category-grid">
 <button aria-pressed="false" class="category-tile" data-category="pueblo" type="button">
-  <span class="cat-bg" style="background-image:url('/assets/images/web-optimizadas/Sendero%20R%C3%ADo%20Espol%C3%B3n/_DSC3880.jpg')"></span>
+  <span class="cat-bg" style="background-image:url('/assets/images/web-optimizadas/Cerro%20Bandera/_DSC3888.jpg');background-position:75% 100%;background-size:cover"></span>
   <span class="num">01 / CAMINATAS CERCANAS</span>
   <span><strong>PUEBLO</strong><small>Senderos próximos a Futaleufú, para caminar entre paisajes y descubrir historias locales sin grandes traslados.</small><span class="cat-cta">VER RECORRIDOS DEL PUEBLO ↗</span></span>
 </button>
