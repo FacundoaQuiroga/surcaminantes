@@ -34,7 +34,7 @@
     <div class="tour-dialog-facts">
       <div><span>Dificultad</span><strong id="tourDialogDifficulty"></strong></div>
       <div><span>Punto de encuentro propuesto</span><strong id="tourDialogMeeting"></strong></div>
-      <div><span>Grupo</span><strong>Cupos limitados · máximo 12 personas</strong></div>
+      <div><span>Grupo</span><strong>Grupo de 12 a 18 personas</strong></div>
     </div>
     <div class="tour-dialog-actions">
       <button id="tourDialogWhatsapp" type="button">Consultar por WhatsApp ↗</button>
@@ -43,7 +43,7 @@
     <p class="tour-dialog-disclaimer">Disponibilidad, dificultad y servicios sujetos a confirmación. Consulta por WhatsApp o correo electrónico.</p>
   </div>
 </dialog>
-<p class="note">Marcha blanca: cupos limitados, máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación. Consulta por WhatsApp o correo electrónico el valor y los servicios incluidos en cada experiencia.</p>
+<p class="note">Marcha blanca: mínimo 12 y máximo 18 personas por salida. Fechas y disponibilidad sujetas a confirmación. Consulta por WhatsApp o correo electrónico el valor y los servicios incluidos en cada experiencia.</p>
 <div class="detail"><p>¿No sabes qué ruta elegir? Podemos orientarte según el tipo de experiencia que buscas. La duración, exigencia y logística se comunicarán para cada salida confirmada.</p><a class="link-arrow" href="#contacto">CONSULTAR UNA SALIDA ↗</a></div>
 </section>
 </template>
