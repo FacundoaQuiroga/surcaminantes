@@ -18,7 +18,7 @@
    <span aria-live="polite" class="feedback" id="contactAvailability">Selecciona una experiencia y envía tu consulta directamente.</span>
   </div>
  </div>
- <p class="fineprint">Cupos limitados: máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación.</p>
+ <p class="fineprint">Mínimo 12 y máximo 18 personas por salida. Fechas y disponibilidad sujetas a confirmación.</p>
  <div class="foot"><span>© 2026 SUR CAMINANTES · FUTALEUFÚ, REGIÓN DE LOS LAGOS, CHILE</span><span>PUEBLO · RURAL · NOCTURNA</span></div>
 </section>
 </template>
