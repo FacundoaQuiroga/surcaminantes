@@ -1809,3 +1809,8 @@ body{overflow-x:clip}
 .intro #ip{width:100%;max-width:1120px;margin-inline:auto;text-align:center;text-wrap:balance;font-size:clamp(26px,3.2vw,48px)!important;line-height:1.2!important}
 .intro #ip .wd{margin-right:0}
 @media(max-width:760px){.intro #ip{font-size:clamp(26px,6.4vw,34px)!important}}
+
+/* Official transparent PNG in the main hero, not in the navigation. */
+.landing-hero #landing-title{display:flex;justify-content:center;align-items:center;width:100%;margin:0;line-height:1;max-width:100%}
+.landing-hero .landing-logo{display:block;width:min(760px,78vw);height:auto;max-height:49svh;object-fit:contain;filter:drop-shadow(0 4px 16px #0005)}
+@media(max-width:760px){.landing-hero .landing-logo{width:min(440px,86vw);max-height:38svh}}
