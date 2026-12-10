@@ -1,6 +1,6 @@
 <template>
 <section aria-labelledby="team-title" class="sec team team-about" id="equipo">
-  <span class="k g">06 — Conócenos</span>
+  
   <div class="team-lead"><h2 id="team-title">Quiénes<br/><em>somos.</em></h2><p>Somos tres integrantes ligados a Futaleufú. Compartimos lo que conocemos del territorio a través del guiado, la organización y la fotografía, cuidando el lugar que habitamos.</p></div>
   <figure class="team-about-visual">
     <img :src="teamArtwork" alt="Equipo de Sur Caminantes" loading="lazy" decoding="async"/>
