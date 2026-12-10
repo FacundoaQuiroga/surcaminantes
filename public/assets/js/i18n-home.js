@@ -246,5 +246,8 @@ window.SUR_EN_HOME = {
   "Filtrar experiencias por tipo de recorrido": "Filter experiences by category",
   "Fechas, dificultad y servicios sujetos a confirmación. Puedes consultar por correo electrónico; WhatsApp estará disponible próximamente.": "Dates, difficulty and services are subject to confirmation. Enquire by email; WhatsApp will be available soon.",
   "Marcha blanca: cupos limitados, máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación. Consulta por correo electrónico el valor y los servicios incluidos en cada experiencia.": "Pilot season: limited spaces, maximum 12 people per outing. Dates and availability are subject to confirmation. Ask by email about prices and included services.",
-  "Puedes consultar por correo electrónico. WhatsApp estará disponible próximamente.": "Enquire by email. WhatsApp will be available soon."
+  "Puedes consultar por correo electrónico. WhatsApp estará disponible próximamente.": "Enquire by email. WhatsApp will be available soon.",
+  "Disponibilidad, dificultad y servicios sujetos a confirmación. Consulta por WhatsApp o correo electrónico.": "Availability, difficulty and services are subject to confirmation. Enquire via WhatsApp or email.",
+  "Marcha blanca: cupos limitados, máximo 12 personas por salida. Fechas y disponibilidad sujetas a confirmación. Consulta por WhatsApp o correo electrónico el valor y los servicios incluidos en cada experiencia.": "Pilot season: limited spaces, maximum 12 people per outing. Dates and availability are subject to confirmation. Ask about prices and included services via WhatsApp or email.",
+  "¿Quieres saber qué recorrido elegir? Te orientamos según tus intereses, la disponibilidad y los cupos disponibles.": "Need help choosing a trail? We can advise you based on your interests and availability."
 };
