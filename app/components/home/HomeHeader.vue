@@ -3,7 +3,7 @@ import LanguageSwitcher from '~/components/LanguageSwitcher.vue'
 const lang = useState<'es'|'en'>('site-language', () => 'es')
 </script>
 <template>
-<header id="header"><a aria-label="Sur Caminantes, volver al inicio" href="#hero"><img class="sur-header-logo" src="/assets/images/brand/logo-surcaminantes.webp" alt="Sur Caminantes" width="600" height="443" decoding="async"/></a>
+<header id="header"><a aria-label="Sur Caminantes, volver al inicio" href="#hero"><img class="sur-header-logo" src="/assets/images/brand/logo-surcaminantes.png" alt="Sur Caminantes" width="600" height="443" decoding="async"/></a>
 <button aria-controls="mainnav" aria-expanded="false" class="mobile-menu" id="menu" type="button">{{ lang === 'en' ? 'MENU ☰' : 'MENÚ ☰' }}</button>
 <nav aria-label="Menú principal" class="k" id="mainnav"><a href="#experiencias">{{ lang === 'en' ? 'Experiences' : 'Experiencias' }}</a><a href="que-hacer-en-futaleufu.html">{{ lang === 'en' ? 'Things to do' : 'Qué hacer' }}</a><a href="como-llegar-a-futaleufu.html">{{ lang === 'en' ? 'How to get here' : 'Cómo llegar' }}</a><a href="clima-en-futaleufu.html">{{ lang === 'en' ? 'Weather' : 'Clima' }}</a><a href="#equipo">{{ lang === 'en' ? 'About us' : 'Conócenos' }}</a><LanguageSwitcher /><a class="sur-availability" href="#contacto">{{ lang === 'en' ? 'Check availability' : 'Consultar disponibilidad' }}</a></nav></header>
 </template>
