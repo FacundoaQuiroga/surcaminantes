@@ -2,7 +2,9 @@
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY . .
-RUN npm install --no-audit --no-fund
+# Temporary workaround for incomplete cross-platform npm lockfiles.
+# Only removes the copied lockfile in the isolated build stage.
+RUN rm -f package-lock.json && npm install --include=optional --no-audit --no-fund
 RUN npm run build
 
 FROM node:22-alpine
