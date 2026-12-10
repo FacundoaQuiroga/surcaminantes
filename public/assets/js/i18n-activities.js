@@ -33,5 +33,10 @@ window.SUR_EN_ACTIVITIES = {
   "Consultar por WhatsApp": "Ask via WhatsApp",
   "Volver al inicio": "Back to top",
   "Ir a consultas (WhatsApp pendiente de configurar)": "Go to enquiries (WhatsApp not yet configured)",
-  "Ir a consultas: WhatsApp pendiente de configurar": "Go to enquiries: WhatsApp not yet configured"
+  "Ir a consultas: WhatsApp pendiente de configurar": "Go to enquiries: WhatsApp not yet configured",
+  "Nuevas rutas rurales": "New countryside trails",
+  "RURAL · PRÓXIMAMENTE": "COUNTRYSIDE · COMING SOON",
+  "Estamos preparando senderos más alejados, caminatas de mayor duración y una conexión más profunda con la naturaleza de Futaleufú.": "We are preparing more remote trails, longer hikes and a deeper connection with the natural surroundings of Futaleufú.",
+  "Próximamente · En preparación": "Coming soon · In development",
+  "Paisaje rural de Futaleufú": "Countryside landscape of Futaleufú"
 };
