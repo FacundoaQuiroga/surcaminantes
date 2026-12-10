@@ -97,7 +97,7 @@ function renderTours(){
    const tag=makeTourText('span','route-tag',t.tag);
    const name=makeTourText('h3','',t.name);
    const summary=makeTourText('p','route-teaser',TOUR_SUMMARIES[t.id]);
-   const label=makeTourText('span','route-status','Cupos limitados · máximo 12 personas');
+   const label=makeTourText('span','route-status','Grupo de 12 a 18 personas');
    const open=document.createElement('button');open.type='button';open.className='route-open';
    open.setAttribute('aria-label',`Ver detalles de ${t.name}`);
    open.innerHTML='<span>DESCUBRIR LA RUTA</span><span class="route-open-arrow" aria-hidden="true">↗</span>';
