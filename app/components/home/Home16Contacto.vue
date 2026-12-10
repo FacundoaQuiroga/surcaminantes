@@ -1,6 +1,6 @@
 <template>
 <section aria-labelledby="cta-title" class="cta" id="contacto">
- <span class="k">07 — Planifiquemos tu próxima salida</span>
+ 
  <h2 id="cta-title"><span class="ln"><span>¿CAMINAMOS<span class="it" style="font-size:.58em">?</span></span></span></h2>
  <div class="r">
   <p>¿Quieres saber qué recorrido elegir? Te orientamos según tus intereses, la disponibilidad y los cupos disponibles.</p>
