@@ -109,6 +109,15 @@ function renderTours(){
    open.addEventListener('click',()=>openTourDetails(t.id,open));
    content.append(tag,name,summary,label,open);card.append(image,content);container.append(card);
  });
+ // Keep desktop interleaving, but move daytime tours first on narrow screens.
+ const mobileTours=window.matchMedia('(max-width: 760px)');
+ function arrangeTourCards(){
+   const cards=new Map(Array.from(container.children).map(card=>[card.dataset.id,card]));
+   const ordered=mobileTours.matches?[...TOURS.filter(t=>t.cat!=='nocturna'),...TOURS.filter(t=>t.cat==='nocturna')]:TOURS;
+   ordered.forEach(t=>{const card=cards.get(t.id);if(card)container.append(card)});
+ }
+ arrangeTourCards();
+ mobileTours.addEventListener('change',arrangeTourCards);
  const sel=document.getElementById('inquiryTour');
  TOURS.forEach(t=>{const opt=document.createElement('option');opt.value=t.id;opt.textContent=t.name;sel.append(opt)});
  sel.addEventListener('change',()=>{selectedTour=sel.value;updateContactChannels()});
