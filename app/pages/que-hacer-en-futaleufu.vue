@@ -15,7 +15,7 @@ useHead({
     },
     {
       "name": "description",
-      "content": "Qué hacer en Futaleufú: Cerro de la Bandera, Sierra Huacha, Sendero Baeza, caminatas nocturnas y naturaleza con Sur Caminantes. Explora nuestras propuestas."
+      "content": "Qué hacer en Futaleufú: Cerro de la Bandera, Sendero Río Espolón, Miradores García, Quila Seca, caminatas nocturnas y naturaleza con Sur Caminantes. Explora nuestras propuestas."
     },
     {
       "property": "og:title",
@@ -23,7 +23,7 @@ useHead({
     },
     {
       "property": "og:description",
-      "content": "Qué hacer en Futaleufú: Cerro de la Bandera, Sierra Huacha, Sendero Baeza, caminatas nocturnas y naturaleza con Sur Caminantes. Explora nuestras propuestas."
+      "content": "Qué hacer en Futaleufú: Cerro de la Bandera, Sendero Río Espolón, Miradores García, Quila Seca, caminatas nocturnas y naturaleza con Sur Caminantes. Explora nuestras propuestas."
     },
     {
       "property": "og:type",

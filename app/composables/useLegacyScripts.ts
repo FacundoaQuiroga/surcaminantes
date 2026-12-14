@@ -24,7 +24,7 @@ export function useLegacyScripts(files: string[]) {
   onMounted(async () => {
     // En las rutas actuales los enlaces son <a> normales y no regeneran el DOM
     // de la misma página; así se evita inicializar GSAP dos veces.
-    for (const src of files) {
+    for (const src of [...files, '/assets/js/i18n-home.js', '/assets/js/i18n-arrival.js', '/assets/js/i18n-weather.js', '/assets/js/i18n-activities.js', '/assets/js/i18n-runtime.js']) {
       try { await loadScript(src) }
       catch (error) { console.warn('[Sur Caminantes]', error) }
     }

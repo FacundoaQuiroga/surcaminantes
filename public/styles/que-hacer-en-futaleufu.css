@@ -284,3 +284,7 @@ body{background:#efe3af!important}
 .guide-section p,.experience-option p,.weather-detail,.source-card p,.guide-step p{color:#63402d!important}
 .experience-option h3,.guide-section h2,.weather-panel h2{color:#3d1e07!important}
 .eyebrow,.tag,.guide-breadcrumb a{color:#b84214!important}
+
+/* Accessible FAQ contrast on the light guide canvas. */
+.content-wrap .guide-faq details[open] p,.content-wrap .guide-faq details[open] p *{color:#3b2415!important}
+.content-wrap .guide-faq summary{color:#3b2415!important}
