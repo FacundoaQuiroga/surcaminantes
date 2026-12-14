@@ -152,7 +152,7 @@ header nav a:hover{color:var(--gold)}.mobile-menu{display:none}
 .promise-copy h2 em{display:inline-block;color:var(--gold);font:italic 1.01em/.8 var(--s);text-transform:none}
 .promise-copy p{max-width:520px;font-size:17px;line-height:1.8;color:#d0dad0}
 .promise-note{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#b5c0b7;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.promise-photo{position:relative;min-height:450px;background:#1c362d url('/assets/images/user/bridge-photo.webp') center/cover}
+.promise-photo{position:relative;min-height:450px;background:#1c362d url('/assets/images/web-optimizadas/nuevas-secciones/_MG_3477.jpg') center/cover}
 .promise-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#13251f77,transparent 65%),linear-gradient(0deg,#07140d88,transparent 55%)}
 .promise-quote{position:absolute;bottom:45px;left:45px;right:28px;font:italic clamp(28px,3vw,49px)/1.02 var(--s);color:white;z-index:2}
 .category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:35px 0 36px}
