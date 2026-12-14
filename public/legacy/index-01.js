@@ -2,9 +2,9 @@
 /* Recorridos de marcha blanca: consultas de disponibilidad por WhatsApp. */
 const PHOTOS = {
  hero: 'assets/images/user/mountain-walkers.webp',
- c1: 'assets/images/user/forest-path.webp',
+ c1: '/assets/images/web-optimizadas/nuevas-secciones/_MG_3586.jpg',
  c2: 'assets/images/user/owl.webp',
- c3: 'assets/images/user/mountain-walkers.webp'
+ c3: '/assets/images/web-optimizadas/nuevas-secciones/_DSC3194.jpg'
 };
 const STORY_PHOTOS = [
  '/assets/images/fotografias-web/Quila%20Seca/_DSC1582.jpg',
