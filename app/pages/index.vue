@@ -20,6 +20,12 @@ import Home15Planifica from '~/components/home/Home15Planifica.vue'
 import Home16Contacto from '~/components/home/Home16Contacto.vue'
 import HomeFloatingTools from '~/components/home/HomeFloatingTools.vue'
 definePageMeta({ path: "/" })
+const webContentEnabled = String(useRuntimeConfig().public.webContentEnabled) === 'true'
+const { data: editorial, error: editorialError } = await useAsyncData('home-web-experiences', () =>
+  webContentEnabled ? $fetch<{enabled: boolean, experiences: Record<string, unknown>[]}>('/api/web-experiences')
+    : Promise.resolve({ enabled: false, experiences: [] })
+)
+const cmsTours = computed(() => webContentEnabled ? editorial.value?.experiences || [] : null)
 // Evita restauraciones de scroll incorrectas de Firefox al refrescar la portada.
 // Si hay un ancla (por ejemplo #tours), se respeta esa sección.
 onMounted(() => {
@@ -111,7 +117,7 @@ useLegacyScripts([
     <Home01Hero />
     <Home02Mq />
     <Home03Sec />
-    <Home05Tours />
+    <Home05Tours :cms-tours="cmsTours" :cms-error="!!editorialError" />
     <Home04Fotografia />
     <Home06RiverTeaser />
     <Home07Bosque />

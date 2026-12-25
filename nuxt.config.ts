@@ -9,6 +9,7 @@ export default defineNuxtConfig({
       bookingCompanySlug: '',
       bookingEnabled: 'false',
       bookingExperienceLinks: '{}',
+      webContentEnabled: 'false',
     },
   },
   devtools: { enabled: false },

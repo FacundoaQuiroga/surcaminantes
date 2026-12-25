@@ -8,14 +8,29 @@ import type { BookingExperience } from '~/composables/useBookingApi'
 const route = useRoute()
 const lang = useState<'es' | 'en'>('site-language', () => 'es')
 
-const tour = tours.find(item => item.slug === route.params.slug)
+definePageMeta({ key: route => route.path })
+type WebTour = (typeof tours)[number] & {
+  experienceId?: number, duration?: string, durationEn?: string, coverTablet?: string,
+  desktopX?: number, desktopY?: number, tabletX?: number, tabletY?: number,
+  mobileX?: number, mobileY?: number,
+  desktopZoom?: number, tabletZoom?: number, mobileZoom?: number
+}
+const cmsEnabled = String(useRuntimeConfig().public.webContentEnabled) === 'true'
+const { data: catalog, error: catalogError } = await useAsyncData('detail-web-experiences', () =>
+  cmsEnabled ? $fetch<{enabled: boolean, experiences: WebTour[]}>('/api/web-experiences')
+    : Promise.resolve({ enabled: false, experiences: [] })
+)
+if (cmsEnabled && catalogError.value) throw createError({statusCode: 503, statusMessage: 'Experiencia temporalmente no disponible'})
+const selectedTour: WebTour | undefined = (cmsEnabled ? catalog.value?.experiences || [] : tours).find(item => item.slug === route.params.slug)
 
-if (!tour) {
+if (!selectedTour) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Experiencia no encontrada',
   })
 }
+
+const tour: WebTour = selectedTour
 
 const t = (es: string, en: string) =>
   lang.value === 'en' ? en : es
@@ -81,6 +96,8 @@ const bookingLive = computed(() =>
 const bookingExperienceId = computed(() => {
   if (bookingPreview.value) return 4
   if (companySlug.value !== 'sur-caminantes') return 0
+
+  if (cmsEnabled) return Number.isSafeInteger(tour.experienceId) && Number(tour.experienceId) > 0 ? Number(tour.experienceId) : 0
 
   const fallback = (bookingLinks as Record<string, Record<string, number>>)[companySlug.value] || {}
   let configured: Record<string, unknown> = {}
@@ -191,9 +208,17 @@ function heroTitleLead(value: string): string {
 
     <section
       class="tour-hero"
+      :class="{ 'cms-hero': cmsEnabled }"
       :style="{
         '--tour-cover': `url('${tour.cover}')`,
-        '--tour-cover-mobile': `url('${tour.coverMobile}')`
+        '--tour-cover-mobile': `url('${tour.coverMobile}')`,
+        '--tour-cover-tablet': `url('${tour.coverTablet || tour.coverMobile}')`,
+        '--tour-position': `${tour.desktopX ?? 50}% ${tour.desktopY ?? 50}%`,
+        '--tour-position-tablet': `${tour.tabletX ?? 50}% ${tour.tabletY ?? 50}%`,
+        '--tour-position-mobile': `${tour.mobileX ?? 50}% ${tour.mobileY ?? 50}%`,
+        '--tour-zoom': (tour.desktopZoom ?? 100) / 100,
+        '--tour-zoom-tablet': (tour.tabletZoom ?? 100) / 100,
+        '--tour-zoom-mobile': (tour.mobileZoom ?? 100) / 100
       }"
     >
       <div class="hero-content">
@@ -281,13 +306,13 @@ function heroTitleLead(value: string): string {
       <circle cx="12" cy="12" r="9"/>
       <path d="M12 7v5l3 2"/>
     </svg>{{ t('Duración', 'Duration') }}</span>
-                <strong>{{ t('Consultar con nuestros guías', 'Check with our guides') }}</strong>
+                <strong>{{ t(tour.duration || 'Consultar con nuestros guías', tour.durationEn || 'Check with our guides') }}</strong>
               </div>
 
             </div>
           </section>
 
-          <section class="gallery">
+          <section v-if="tour.photos.length" class="gallery">
 
             <p class="eyebrow">{{ t('FOTOGRAFÍA PROPIA', 'OUR PHOTOGRAPHY') }}</p>
 
@@ -475,7 +500,7 @@ function heroTitleLead(value: string): string {
     linear-gradient(90deg, #23160dc9, #23160d18),
     var(--tour-cover);
   background-size: cover;
-  background-position: center;
+  background-position: var(--tour-position, center);
   min-height: 480px;
   display: flex;
   align-items: center;
@@ -680,11 +705,18 @@ footer {
   letter-spacing: 1.5px;
 }
 
+@media (min-width: 601px) and (max-width: 1024px) {
+  .tour-hero.cms-hero {
+    background-image: linear-gradient(90deg, #23160dc9, #23160d18), var(--tour-cover-tablet);
+    background-position: var(--tour-position-tablet, center);
+  }
+}
 @media (max-width: 800px) {
   .tour-hero {
     background-image:
       linear-gradient(90deg, #23160dc9, #23160d18),
       var(--tour-cover-mobile);
+    background-position: var(--tour-position-mobile, center);
     min-height: 380px;
   }
 
@@ -707,6 +739,12 @@ footer {
   }
 }
 
+@media (max-width: 600px) {
+  .tour-hero {
+    background-image: linear-gradient(90deg, #23160dc9, #23160d18), var(--tour-cover-mobile);
+    background-position: var(--tour-position-mobile, center);
+  }
+}
 @media (max-width: 450px) {
   .facts-grid {
     grid-template-columns: 1fr;
@@ -897,6 +935,40 @@ footer {
 @media (max-width: 800px) {
   .reserve-panel {
     margin-top: 0;
+  }
+}
+
+/* The published focal point and zoom are applied to the photo layer only.
+   Background cover remains unchanged for the static catalogue. */
+.tour-hero.cms-hero {
+  position:relative; isolation:isolate; overflow:hidden; background:#473e34;
+  --cms-cover:var(--tour-cover);
+  --cms-position:var(--tour-position,50% 50%);
+  --cms-zoom:var(--tour-zoom,1);
+}
+.tour-hero.cms-hero::before,.tour-hero.cms-hero::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+}
+.tour-hero.cms-hero::before {
+  background-image:var(--cms-cover); background-size:cover;
+  background-position:var(--cms-position);
+  transform:scale(var(--cms-zoom)); transform-origin:var(--cms-position);
+}
+.tour-hero.cms-hero::after {
+  background:linear-gradient(90deg,#23160dc9,#23160d18);
+}
+@media(min-width:601px) and (max-width:1024px) {
+  .tour-hero.cms-hero {
+    --cms-cover:var(--tour-cover-tablet);
+    --cms-position:var(--tour-position-tablet,50% 50%);
+    --cms-zoom:var(--tour-zoom-tablet,1);
+  }
+}
+@media(max-width:600px) {
+  .tour-hero.cms-hero {
+    --cms-cover:var(--tour-cover-mobile);
+    --cms-position:var(--tour-position-mobile,50% 50%);
+    --cms-zoom:var(--tour-zoom-mobile,1);
   }
 }
 </style>

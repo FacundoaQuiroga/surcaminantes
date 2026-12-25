@@ -255,4 +255,10 @@ window.SUR_EN_HOME = {
   "Estamos preparando senderos más alejados, caminatas de mayor duración y una conexión más profunda con la naturaleza de Futaleufú.": "We are preparing more remote trails, longer hikes and a deeper connection with the natural surroundings of Futaleufú.",
   "Próximamente · En preparación": "Coming soon · In development",
   "Paisaje rural de Futaleufú": "Countryside landscape of Futaleufú"
+  ,"Explora nuestras experiencias o selecciona una categoría: Pueblo, Rural y Nocturna.": "Explore our experiences or select a category: Town, Countryside and Night."
+  ,"VER TODOS LOS RECORRIDOS": "VIEW ALL TRAILS"
+  ,"Explora las experiencias publicadas en Futaleufú.": "Explore our published experiences in Futaleufú."
+  ,"Fechas, cupos y precios sujetos a la disponibilidad de cada salida.": "Dates, places and prices depend on each departure's availability."
+  ,"No pudimos cargar las experiencias. Consulta disponibilidad directamente con nuestro equipo.": "We could not load the experiences. Please ask our team about availability."
+  ,"Actualmente no hay experiencias publicadas.": "There are no published experiences at the moment."
 };

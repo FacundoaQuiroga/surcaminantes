@@ -19,7 +19,7 @@ const tour = (id,name,cat,tag,description,photo)=>({
  id,name,cat,tag,description,photo
 });
 const TOUR_SLUGS = {"espolon": "sendero-rio-espolon", "terror": "historias-en-el-cementerio", "garcia": "miradores-garcia", "contemplacion": "copa-del-agua-nocturna", "bandera": "cerro-la-bandera", "bandera_nocturna": "cerro-la-bandera-nocturno"};
-const TOURS = [
+let TOURS = [
  tour('espolon','Sendero Río Espolón','pueblo','PUEBLO · SENDERO',
   'Caminata por el sector del Río Espolón, desde el mirador de la población, con una comida preparada durante la jornada.','rio.jpg'),
  tour('terror','Historias en el Cementerio','nocturna','NOCTURNA · RELATOS',
@@ -88,24 +88,66 @@ function makeTourText(tag,cls,value){
 }
 function renderTours(){
  const container=document.getElementById('list');
+ const cmsActive=container.hasAttribute('data-web-experiences');
+ if(cmsActive){
+   let editorial=[];
+   try{editorial=JSON.parse(container.dataset.webExperiences||'[]')}catch{}
+   TOURS=Array.isArray(editorial)?editorial.map(t=>({...t,id:t.slug,cat:t.category,cms:true})):[];
+ }
  TOURS.forEach(t=>{
    const card=document.createElement('article');
    card.className='route-card route-card--compact';card.dataset.cat=t.cat;card.dataset.id=t.id;
    const image=document.createElement('img');image.loading='lazy';image.decoding='async';
-   image.src=TOUR_MEDIA[t.id][0];image.alt=`Fotografía de ${t.name} en Futaleufú`;image.onerror=()=>{image.onerror=null;image.src='/assets/images/user/forest-path.webp'};
+   if(!t.cms)image.src=TOUR_MEDIA[t.id][0];image.alt=`Fotografía de ${t.name} en Futaleufú`;image.onerror=()=>{image.onerror=null;image.src='/assets/images/user/forest-path.webp'};
+   let photoNode=image;
+   if(t.cms){
+     const frame=document.createElement('div');frame.className='cms-card-photo';
+     const pos=(x,y)=>Math.min(100,Math.max(0,Number(x??50)))+'% '+Math.min(100,Math.max(0,Number(y??50)))+'%';
+     const zoom=z=>String(Math.min(200,Math.max(100,Number(z??100)))/100);
+     frame.style.setProperty('--card-position',pos(t.cardX,t.cardY));
+     frame.style.setProperty('--card-tablet-position',pos(t.cardTabletX??t.cardX,t.cardTabletY??t.cardY));
+     frame.style.setProperty('--card-mobile-position',pos(t.cardMobileX??t.cardX,t.cardMobileY??t.cardY));
+     frame.style.setProperty('--card-zoom',zoom(t.cardZoom));
+     frame.style.setProperty('--card-tablet-zoom',zoom(t.cardTabletZoom));
+     frame.style.setProperty('--card-mobile-zoom',zoom(t.cardMobileZoom));
+     const picture=document.createElement('picture');
+     for(const [media,src] of [['(max-width:540px)',t.cardMobilePhoto],['(max-width:1150px)',t.cardTabletPhoto]]){
+       if(src){const source=document.createElement('source');source.media=media;source.srcset=src;picture.append(source);}
+     }
+     picture.append(image);
+     image.onerror=()=>{image.onerror=null;picture.querySelectorAll('source').forEach(source=>source.remove());image.src='/assets/images/user/forest-path.webp';};
+     image.src=t.cardPhoto;
+     frame.append(picture);photoNode=frame;
+   }
    const content=document.createElement('div');content.className='route-copy';
    const tag=makeTourText('span','route-tag',t.tag);
    const name=makeTourText('h3','',t.name);
-   const summary=makeTourText('p','route-teaser',TOUR_SUMMARIES[t.id]);
-   const label=makeTourText('span','route-status','Hasta 18 personas');
+   const summary=makeTourText('p','route-teaser',t.cms?t.summary:TOUR_SUMMARIES[t.id]);
+   const label=makeTourText('span','route-status',t.cms?'Capacidad referencial: '+t.capacity+' personas':'Hasta 18 personas');
    const open=document.createElement('a');open.className='route-open';
-   open.href='/experiencias/'+TOUR_SLUGS[t.id];
+   open.href='/experiencias/'+(t.cms?t.slug:TOUR_SLUGS[t.id]);
    open.target='_self';
    open.rel='noopener noreferrer';
    open.setAttribute('aria-label',`Ver detalles de ${t.name}`);
    open.innerHTML='<span>DESCUBRIR LA RUTA</span><span class="route-open-arrow" aria-hidden="true">↗</span>';
 
-   content.append(tag,name,summary,label,open);card.append(image,content);container.append(card);
+   if(t.cms){
+     card.setAttribute('translate','no');
+     const updateLanguage=()=>{
+       const en=document.documentElement.lang==='en';
+       tag.textContent=en?t.tagEn:t.tag;
+       name.textContent=en?t.nameEn:t.name;
+       summary.textContent=en?t.summaryEn:t.summary;
+       label.textContent=en?'Reference capacity: '+t.capacity:'Capacidad referencial: '+t.capacity+' personas';
+       image.alt=(en?'Photograph of ':'Fotografía de ')+(en?t.nameEn:t.name);
+       open.setAttribute('aria-label',(en?'View details of ':'Ver detalles de ')+(en?t.nameEn:t.name));
+       open.firstElementChild.textContent=en?'DISCOVER THE TRAIL':'DESCUBRIR LA RUTA';
+     };
+     updateLanguage();
+     window.addEventListener('sur-language-change',updateLanguage);
+     new MutationObserver(updateLanguage).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+   }
+   content.append(tag,name,summary,label,open);card.append(photoNode,content);container.append(card);
  });
  // Keep desktop interleaving, but move daytime tours first on narrow screens.
  const future=document.createElement('article');
@@ -114,18 +156,20 @@ function renderTours(){
  const futureImg=document.createElement('img');futureImg.loading='lazy';futureImg.decoding='async';futureImg.src=photo('Miradores García','_DSC3869.jpg');futureImg.alt='Paisaje rural de Futaleufú';
  const futureCopy=document.createElement('div');futureCopy.className='route-copy';
  futureCopy.append(makeTourText('span','route-tag',"RURAL · PRÓXIMAMENTE"),makeTourText('h3','',"Nuevas rutas rurales"),makeTourText('p','route-teaser',"Estamos preparando senderos más alejados, caminatas de mayor duración y una conexión más profunda con la naturaleza de Futaleufú."),makeTourText('span','route-status',"Próximamente · En preparación"));
- future.append(futureImg,futureCopy);container.append(future);
+ future.append(futureImg,futureCopy);if(!cmsActive)container.append(future);
  const mobileTours=window.matchMedia('(max-width: 760px)');
  function arrangeTourCards(){
    const cards=new Map(Array.from(container.children).map(card=>[card.dataset.id,card]));
-   const ordered=mobileTours.matches?[...TOURS.filter(t=>t.cat!=='nocturna'),...TOURS.filter(t=>t.cat==='nocturna')]:TOURS;
+   const ordered=!cmsActive&&mobileTours.matches?[...TOURS.filter(t=>t.cat!=='nocturna'),...TOURS.filter(t=>t.cat==='nocturna')]:TOURS;
    ordered.forEach(t=>{const card=cards.get(t.id);if(card)container.append(card)});
-   container.append(future);
+   if(!cmsActive)container.append(future);
  }
  arrangeTourCards();
  mobileTours.addEventListener('change',arrangeTourCards);
  const sel=document.getElementById('inquiryTour');
- TOURS.forEach(t=>{const opt=document.createElement('option');opt.value=t.id;opt.textContent=t.name;sel.append(opt)});
+ TOURS.forEach(t=>{const opt=document.createElement('option');opt.value=t.id;opt.textContent=t.name;
+   if(t.cms){opt.setAttribute('translate','no');const update=()=>{opt.textContent=document.documentElement.lang==='en'?t.nameEn:t.name};update();window.addEventListener('sur-language-change',update);new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
+   sel.append(opt)});
  sel.addEventListener('change',()=>{selectedTour=sel.value;updateContactChannels()});
 }
 let activeCategory='todas';
@@ -134,7 +178,7 @@ function whatsappNumber(){
 }
 function whatsappMessage(t){
  const en=document.documentElement.lang==='en';
- const name=t?(en?(window.SUR_TRANSLATE?.(t.name)||t.name):t.name):'';
+ const name=t?(en?(t.nameEn||window.SUR_TRANSLATE?.(t.name)||t.name):t.name):'';
  return en?(t?`Hello! I would like more information about the ${name} tour and its availability.`:'Hello! I would like more information about Sur Caminantes tours and experiences in Futaleufú.'):(t?`¡Hola! Me gustaría recibir más información sobre el tour ${name} y conocer su disponibilidad.`:'¡Hola! Me gustaría recibir más información sobre los tours y experiencias de Sur Caminantes en Futaleufú.');
 }
 function contactEmail(){
@@ -163,7 +207,7 @@ function consultEmail(id){
  const email=contactEmail();if(!email){updateContactChannels();return;}
  const t=TOURS.find(x=>x.id===id);
  const prefix=document.documentElement.lang==='en'?'Enquiry':'Consulta';
- const subject=t?`${prefix} · ${window.SUR_TRANSLATE?.(t.name)||t.name} · Sur Caminantes`:`${prefix} · Sur Caminantes`;
+ const subject=t?`${prefix} · ${document.documentElement.lang==='en'?(t.nameEn||window.SUR_TRANSLATE?.(t.name)||t.name):t.name} · Sur Caminantes`:`${prefix} · Sur Caminantes`;
  const link=`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(whatsappMessage(t))}`;
  window.location.href=link;
 }
@@ -178,7 +222,7 @@ function filterTours(cat){
  });
  const reset=document.getElementById('resetTours');
  if(reset)reset.setAttribute('aria-pressed',String(cat==='todas'));
- document.getElementById('filterDescription').textContent=DESCRIPTIONS[cat];
+ document.getElementById('filterDescription').textContent=cat==='todas'&&document.getElementById('list').hasAttribute('data-web-experiences')?'Explora las experiencias publicadas en Futaleufú.':DESCRIPTIONS[cat];
  document.getElementById('filterCount').textContent=`${matched.length} ${matched.length===1?'recorrido':'recorridos'} · ${cat==='todas'?'Todas las experiencias':({pueblo:'Pueblo',rural:'Rural',nocturna:'Nocturna'}[cat])}`;
 }
 function scrollToTourResults(){
