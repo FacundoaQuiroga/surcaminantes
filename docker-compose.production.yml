@@ -7,6 +7,9 @@ services:
     image: surcaminantes/frontend:${SUR_IMAGE_TAG:?Define SUR_IMAGE_TAG with a tested release commit}
     container_name: surcaminantes-web
     restart: unless-stopped
+    user: "1000:1000"
+    cap_drop:
+      - ALL
     environment:
       NUXT_PUBLIC_BOOKING_API_BASE: ${NUXT_PUBLIC_BOOKING_API_BASE:-https://booking.australsistemas.cl}
       NUXT_PUBLIC_BOOKING_COMPANY_SLUG: ${NUXT_PUBLIC_BOOKING_COMPANY_SLUG:-sur-caminantes}
