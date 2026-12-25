@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import BookingHeader from '~/components/BookingHeader.vue'
+import ExperiencePhotoGallery from '~/components/ExperiencePhotoGallery.vue'
 import tours from '~/data/tour-editorial.json'
 import TourBookingForm from '~/components/TourBookingForm.vue'
 import bookingLinks from '~/data/booking-experience-links.json'
@@ -318,15 +319,11 @@ function heroTitleLead(value: string): string {
 
             <h2>{{ t('Conoce el paisaje', 'Explore the landscape') }}</h2>
 
-            <div class="gallery-grid">
-              <img
-                v-for="(photo, index) in tour.photos"
-                :key="photo"
-                :src="photo"
-                :alt="`${name} · ${index + 1}`"
-                loading="lazy"
-              />
-            </div>
+            <ExperiencePhotoGallery
+              :photos="tour.photos"
+              :name="name"
+              :lang="lang"
+            />
 
           </section>
 
@@ -621,19 +618,6 @@ h1 {
   font-size: 14px;
 }
 
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.gallery-grid img {
-  width: 100%;
-  height: 235px;
-  object-fit: cover;
-  border-radius: 9px;
-}
-
 .reserve-panel {
   position: relative;
   z-index: 1;
@@ -734,9 +718,6 @@ footer {
     padding: 24px;
   }
 
-  .gallery-grid img {
-    height: 170px;
-  }
 }
 
 @media (max-width: 600px) {
