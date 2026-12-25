@@ -7,6 +7,13 @@ services:
     image: surcaminantes/frontend:${SUR_IMAGE_TAG:?Define SUR_IMAGE_TAG with a tested release commit}
     container_name: surcaminantes-web
     restart: unless-stopped
+    environment:
+      NUXT_PUBLIC_BOOKING_API_BASE: ${NUXT_PUBLIC_BOOKING_API_BASE:-https://booking.australsistemas.cl}
+      NUXT_PUBLIC_BOOKING_COMPANY_SLUG: ${NUXT_PUBLIC_BOOKING_COMPANY_SLUG:-sur-caminantes}
+      NUXT_PUBLIC_BOOKING_ENABLED: ${NUXT_PUBLIC_BOOKING_ENABLED:-false}
+      NUXT_PUBLIC_BOOKING_EXPERIENCE_LINKS: '${NUXT_PUBLIC_BOOKING_EXPERIENCE_LINKS:-}'
+    volumes:
+      - sc-booking-state:/var/lib/sc-booking
     expose:
       - "80"
     networks:
@@ -47,6 +54,9 @@ services:
       - "traefik.http.middlewares.surcaminantes-canonical.redirectregex.replacement=https://surcaminantes.cl/$${1}"
       - "traefik.http.middlewares.surcaminantes-canonical.redirectregex.permanent=true"
       - "traefik.http.services.surcaminantes.loadbalancer.server.port=80"
+volumes:
+  sc-booking-state:
+
 networks:
   app:
     driver: bridge

@@ -3,6 +3,14 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   ssr: true,
+  runtimeConfig: {
+    public: {
+      bookingApiBase: '',
+      bookingCompanySlug: '',
+      bookingEnabled: 'false',
+      bookingExperienceLinks: '{}',
+    },
+  },
   devtools: { enabled: false },
   vite: {
     server: {

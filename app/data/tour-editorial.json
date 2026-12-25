@@ -1,0 +1,116 @@
+[
+  {
+    "id": "espolon",
+    "slug": "sendero-rio-espolon",
+    "name": "Sendero Río Espolón",
+    "nameEn": "Sendero Río Espolón",
+    "category": "pueblo",
+    "description": "Caminata por el sector del Río Espolón, desde el mirador de la población, con una comida preparada durante la jornada.",
+    "descriptionEn": "Hike around the Espolón River, starting at the neighbourhood viewpoint, with a meal prepared during the outing.",
+    "meeting": "Mirador de la población",
+    "meetingEn": "Neighbourhood viewpoint",
+    "photos": [
+      "/assets/images/web-optimizadas/Sendero%20R%C3%ADo%20Espol%C3%B3n/_DSC3880.jpg",
+      "/assets/images/web-optimizadas/Sendero%20R%C3%ADo%20Espol%C3%B3n/_DSC3882.jpg"
+    ],
+    "cover": "/assets/images/portadas/sendero-rio-espolon.jpg",
+    "coverMobile": "/assets/images/portadas/sendero-rio-espolon-mobile.jpg",
+    "difficulty": "pending",
+    "priceFrom": 50000
+  },
+  {
+    "id": "terror",
+    "slug": "historias-en-el-cementerio",
+    "name": "Historias en el Cementerio",
+    "nameEn": "Historias en el Cementerio",
+    "category": "nocturna",
+    "description": "Caminata nocturna con relatos locales. Inicio en la Plaza de Futaleufú y una pausa junto al Puente Gelvez.",
+    "descriptionEn": "Night walk with local stories. Starts in Futaleufú's main square, with a stop by Gelvez Bridge.",
+    "meeting": "Plaza de Futaleufú",
+    "meetingEn": "Futaleufú main square",
+    "photos": [
+      "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3587.jpg",
+      "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3585.jpg"
+    ],
+    "cover": "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3587.jpg",
+    "coverMobile": "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3587.jpg",
+    "difficulty": "low",
+    "priceFrom": null
+  },
+  {
+    "id": "garcia",
+    "slug": "miradores-garcia",
+    "name": "Miradores García",
+    "nameEn": "Miradores García",
+    "category": "rural",
+    "description": "Ruta rural de miradores. Salida desde la Plaza de Futaleufú, con transporte de regreso y tortillas con acompañamientos.",
+    "descriptionEn": "Countryside viewpoint route. Departure from Futaleufú's main square, with return transport and tortillas with accompaniments.",
+    "meeting": "Plaza de Futaleufú",
+    "meetingEn": "Futaleufú main square",
+    "photos": [
+      "/assets/images/web-optimizadas/Miradores%20Garc%C3%ADa/_DSC3872.jpg",
+      "/assets/images/web-optimizadas/Miradores%20Garc%C3%ADa/_DSC3870.jpg"
+    ],
+    "cover": "/assets/images/web-optimizadas/Miradores%20Garc%C3%ADa/_DSC3872.jpg",
+    "coverMobile": "/assets/images/web-optimizadas/Miradores%20Garc%C3%ADa/_DSC3872.jpg",
+    "difficulty": "medium",
+    "priceFrom": null
+  },
+  {
+    "id": "contemplacion",
+    "slug": "copa-del-agua-nocturna",
+    "name": "Copa del Agua · Nocturna",
+    "nameEn": "Copa del Agua · Nocturna",
+    "category": "nocturna",
+    "description": "Caminata nocturna desde Laguna Espejo hacia Copa del Agua, con colación y bebidas calientes.",
+    "descriptionEn": "Night hike from Laguna Espejo to Copa del Agua, with a snack and hot drinks.",
+    "meeting": "Laguna Espejo",
+    "meetingEn": "Laguna Espejo",
+    "photos": [
+      "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3599.jpg",
+      "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3606.jpg"
+    ],
+    "cover": "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3599.jpg",
+    "coverMobile": "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3599.jpg",
+    "difficulty": "low",
+    "priceFrom": null
+  },
+  {
+    "id": "bandera",
+    "slug": "cerro-la-bandera",
+    "name": "Cerro de la Bandera",
+    "nameEn": "Cerro de la Bandera",
+    "category": "pueblo",
+    "description": "Caminata diurna desde el sector del gimnasio escolar de Futaleufú, con vistas del valle y una colación.",
+    "descriptionEn": "Daytime hike from the school gym area in Futaleufú, with valley views and a snack.",
+    "meeting": "Exterior del gimnasio escolar de Futaleufú",
+    "meetingEn": "Outside Futaleufú school gym",
+    "photos": [
+      "/assets/images/web-optimizadas/Cerro%20Bandera/_DSC3888.jpg",
+      "/assets/images/web-optimizadas/Cerro%20Bandera/_DSC3883.jpg"
+    ],
+    "cover": "/assets/images/web-optimizadas/Cerro%20Bandera/_DSC3888.jpg",
+    "coverMobile": "/assets/images/web-optimizadas/Cerro%20Bandera/_DSC3888.jpg",
+    "difficulty": "low",
+    "priceFrom": null
+  },
+  {
+    "id": "bandera_nocturna",
+    "slug": "cerro-la-bandera-nocturno",
+    "name": "Cerro de la Bandera · Nocturna",
+    "nameEn": "Cerro de la Bandera · Nocturna",
+    "category": "nocturna",
+    "description": "Salida nocturna desde el sector del gimnasio escolar, con una propuesta de tablas y charcutería.",
+    "descriptionEn": "Night outing from the school gym area, with a proposed charcuterie platter.",
+    "meeting": "Exterior del gimnasio escolar de Futaleufú",
+    "meetingEn": "Outside Futaleufú school gym",
+    "photos": [
+      "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3606.jpg",
+      "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3582.jpg"
+    ],
+    "cover": "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3606.jpg",
+    "coverMobile": "/assets/images/web-optimizadas/Fotos%20Nocturnas/_DSC3606.jpg",
+    "difficulty": "medium",
+    "priceFrom": null
+  }
+]

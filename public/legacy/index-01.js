@@ -18,6 +18,7 @@ const FALLBACK = { hero: PHOTOS.hero, c1: PHOTOS.c1, c2: PHOTOS.c2, c3: PHOTOS.c
 const tour = (id,name,cat,tag,description,photo)=>({
  id,name,cat,tag,description,photo
 });
+const TOUR_SLUGS = {"espolon": "sendero-rio-espolon", "terror": "historias-en-el-cementerio", "garcia": "miradores-garcia", "contemplacion": "copa-del-agua-nocturna", "bandera": "cerro-la-bandera", "bandera_nocturna": "cerro-la-bandera-nocturno"};
 const TOURS = [
  tour('espolon','Sendero Río Espolón','pueblo','PUEBLO · SENDERO',
   'Caminata por el sector del Río Espolón, desde el mirador de la población, con una comida preparada durante la jornada.','rio.jpg'),
@@ -82,7 +83,6 @@ const TOUR_MEETING = {
  bandera:'Exterior del gimnasio escolar de Futaleufú',
  bandera_nocturna:'Exterior del gimnasio escolar de Futaleufú'
 };
-let lastTourTrigger=null;
 function makeTourText(tag,cls,value){
  const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=value;return el;
 }
@@ -97,11 +97,14 @@ function renderTours(){
    const tag=makeTourText('span','route-tag',t.tag);
    const name=makeTourText('h3','',t.name);
    const summary=makeTourText('p','route-teaser',TOUR_SUMMARIES[t.id]);
-   const label=makeTourText('span','route-status','Grupo de 12 a 18 personas');
-   const open=document.createElement('button');open.type='button';open.className='route-open';
+   const label=makeTourText('span','route-status','Hasta 18 personas');
+   const open=document.createElement('a');open.className='route-open';
+   open.href='/experiencias/'+TOUR_SLUGS[t.id];
+   open.target='_self';
+   open.rel='noopener noreferrer';
    open.setAttribute('aria-label',`Ver detalles de ${t.name}`);
    open.innerHTML='<span>DESCUBRIR LA RUTA</span><span class="route-open-arrow" aria-hidden="true">↗</span>';
-   open.addEventListener('click',()=>openTourDetails(t.id,open));
+
    content.append(tag,name,summary,label,open);card.append(image,content);container.append(card);
  });
  // Keep desktop interleaving, but move daytime tours first on narrow screens.
@@ -124,24 +127,6 @@ function renderTours(){
  const sel=document.getElementById('inquiryTour');
  TOURS.forEach(t=>{const opt=document.createElement('option');opt.value=t.id;opt.textContent=t.name;sel.append(opt)});
  sel.addEventListener('change',()=>{selectedTour=sel.value;updateContactChannels()});
- const dlg=document.getElementById('tourDialog');
- document.getElementById('tourDialogClose').addEventListener('click',()=>dlg.close());
- dlg.addEventListener('click',event=>{if(event.target===dlg)dlg.close()});
- dlg.addEventListener('close',()=>lastTourTrigger?.focus());
- document.getElementById('tourDialogWhatsapp').addEventListener('click',()=>consultWhatsApp(dlg.dataset.tour));
- document.getElementById('tourDialogEmail').addEventListener('click',()=>consultEmail(dlg.dataset.tour));
-}
-function openTourDetails(id,trigger){
- const t=TOURS.find(x=>x.id===id);if(!t)return;
- const dlg=document.getElementById('tourDialog');lastTourTrigger=trigger;dlg.dataset.tour=t.id;
- document.getElementById('tourDialogCategory').textContent=t.tag;
- document.getElementById('tourDialogTitle').textContent=t.name;
- document.getElementById('tourDialogDescription').textContent=t.description;
-
- document.getElementById('tourDialogMeeting').textContent=TOUR_MEETING[t.id]||'Por confirmar';
- document.getElementById('tourDialogDifficulty').textContent='Por confirmar con el equipo de guías';
- updateContactChannels();
- dlg.showModal();
 }
 let activeCategory='todas';
 function whatsappNumber(){

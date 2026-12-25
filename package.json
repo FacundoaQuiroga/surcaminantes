@@ -11,6 +11,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "libphonenumber-js": "^1.13.19",
     "nuxt": "4.3.1",
     "vue": "3.5.41"
   },
