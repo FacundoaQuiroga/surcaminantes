@@ -51,6 +51,9 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'es-CL' },
       meta: [{ name: 'theme-color', content: '#efe3af' }],
       link: [
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon.png' },
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'apple-touch-icon', sizes: '192x192', href: '/favicon.png' },
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
         { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;800&display=swap' },
