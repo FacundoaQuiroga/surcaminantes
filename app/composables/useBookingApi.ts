@@ -48,7 +48,7 @@ export function useBookingApi() {
     )
 
     if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`)
+      throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status })
     }
 
     return await response.json() as T
@@ -61,10 +61,15 @@ export function useBookingApi() {
   }
 
   async function getExperience(id: number) {
-    const result = await request<{ data: BookingExperience }>(
-      `/experiences/${id}`
-    )
-    return result.data
+    try {
+      const result = await request<{ data: BookingExperience }>(
+        `/experiences/${id}`
+      )
+      return result.data
+    } catch (error) {
+      if (error instanceof Error && 'status' in error && error.status === 404) return null
+      throw error
+    }
   }
 
   function listDepartures(id: number, page = 1) {

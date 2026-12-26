@@ -76,6 +76,7 @@ const bookingConfig = useRuntimeConfig()
 const bookingExperience = ref<BookingExperience | null>(null)
 const bookingLoading = ref(false)
 const bookingError = ref(false)
+const bookingUnavailable = ref(false)
 const bookingSelectionReady = ref(false)
 
 const companySlug = computed(() =>
@@ -139,6 +140,7 @@ async function loadBookingExperience() {
 
   bookingExperience.value = null
   bookingError.value = false
+  bookingUnavailable.value = false
   bookingLoading.value = false
   bookingSelectionReady.value = false
 
@@ -153,6 +155,7 @@ async function loadBookingExperience() {
 
     if (current === bookingRequestId) {
       bookingExperience.value = result
+      bookingUnavailable.value = result === null
     }
   } catch {
     if (current === bookingRequestId) {
@@ -352,7 +355,7 @@ function heroTitleLead(value: string): string {
 
             <BookingRecovery
               :enabled="bookingPreview || companySlug === 'sur-caminantes'"
-              :allow-new="bookingPreview || bookingLive"
+              :allow-new="(bookingPreview || bookingLive) && !bookingUnavailable"
               :experience-id="bookingExperienceId"
               :whatsapp-href="whatsapp"
             >
@@ -369,6 +372,12 @@ function heroTitleLead(value: string): string {
                 'Checking availability...'
               ) }}
             </p>
+
+            <div v-else-if="bookingUnavailable">
+              <h2>{{ t('Consulta disponibilidad', 'Check availability') }}</h2>
+              <p>{{ t('Esta experiencia no está disponible para reservas online en este momento. Escríbenos para planificar tu salida.', 'Online bookings are not available for this experience right now. Contact us to plan your trip.') }}</p>
+              <a class="primary-button" :href="whatsapp" target="_blank" rel="noopener noreferrer">{{ t('Consultar por WhatsApp', 'Ask on WhatsApp') }}</a>
+            </div>
 
             <div v-else-if="bookingError" role="alert">
               <p>
