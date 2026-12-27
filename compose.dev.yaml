@@ -12,7 +12,12 @@ services:
     volumes:
       - ./:/app
       - sur-caminantes-node-modules:/app/node_modules
+      - sc-booking-demo-state:/var/lib/sc-booking-demo
+      - sc-booking-live-state:/var/lib/sc-booking
     command: sh -c "npm install --no-audit --no-fund && npm run dev"
 volumes:
   sur-caminantes-node-modules:
     name: sur-caminantes-node-modules
+
+  sc-booking-demo-state:
+  sc-booking-live-state:
