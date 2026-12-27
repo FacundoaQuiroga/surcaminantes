@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { startWebpayCheckout } from '~/utils/webpayCheckout'
 const props = defineProps<{
   enabled: boolean
   experienceId: number
@@ -23,6 +24,8 @@ const t = (es: string, en: string) =>
 
 interface BookingStatus {
   can_transfer?: boolean
+  can_pay_online?: boolean
+  reconciliation_required?: boolean
   bank_transfer?: {
     account_holder: string
     holder_document: string
@@ -93,9 +96,13 @@ function viewBookings() {
   refresh()
 }
 
-function onBookingCreated() {
+function onBookingCreated(event: Event) {
+  const detail = (event as CustomEvent).detail
+  if (detail && detail.experienceId !== props.experienceId) return
   showNew.value = false
-  selectedId.value = null
+  selectedId.value = Number.isSafeInteger(detail?.reservationId) && detail.reservationId > 0
+    ? detail.reservationId : null
+  paymentError.value = detail?.paymentStartFailed === true
   refresh()
 }
 const loading = ref(true)
@@ -104,6 +111,7 @@ const now = ref(0)
 
 let timer: ReturnType<typeof setInterval>
 let requestId = 0
+let recoveryActive = true
 
 const reservation = computed(
   () => record.value?.reservation
@@ -141,8 +149,36 @@ const isBankTransfer = computed(
 
 const expired = computed(() =>
   reservation.value?.status === 'expired' ||
-  (isBankTransfer.value && pending.value && remaining.value === 0)
+  (pending.value && !!reservation.value?.expires_at && remaining.value === 0)
 )
+
+const isWebpay = computed(() => record.value?.payment.method === 'webpay_plus')
+const paying = ref(false)
+const paymentError = ref(false)
+const canPayWebpay = computed(() => import.meta.dev && isWebpay.value && pending.value && !expired.value &&
+  !failed.value && !record.value?.reconciliation_required && record.value?.can_pay_online === true && record.value.payment.status === 'pending')
+
+async function webpayAction(action: 'start' | 'refresh') {
+  if (!import.meta.dev || !reservation.value || paying.value) return
+  paying.value = true
+  paymentError.value = false
+  try {
+    if (action === 'start') {
+      if (!canPayWebpay.value) return
+      await startWebpayCheckout(props.experienceId, reservation.value.id, { shouldNavigate: () => recoveryActive })
+    } else {
+      await $fetch('/api/booking/webpay', {
+        method: 'POST', body: { action, experienceId: props.experienceId, reservationId: reservation.value.id }
+      })
+      await refresh()
+    }
+  } catch {
+    paymentError.value = true
+    if (action === 'refresh') await refresh()
+  } finally {
+    paying.value = false
+  }
+}
 
 const canSend = computed(() =>
   isBankTransfer.value &&
@@ -156,6 +192,7 @@ const canSend = computed(() =>
 )
 
 const statusLabel = computed(() => {
+  if (record.value?.reconciliation_required) return t('Pago en revisión', 'Payment under review')
   if (confirmed.value) return t('Confirmada', 'Confirmed')
   if (expired.value) return t('Vencida', 'Expired')
 
@@ -302,6 +339,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  recoveryActive = false
   requestId++
   clearInterval(timer)
   window.removeEventListener('sc-booking-created', onBookingCreated)
@@ -339,7 +377,7 @@ onBeforeUnmount(() => {
         <select
           id="my-booking-selector"
           :value="selectedId"
-          :disabled="loading"
+          :disabled="loading || paying"
           @change="selectBooking"
         >
           <option
@@ -396,12 +434,12 @@ onBeforeUnmount(() => {
         </div>
       </dl>
 
-      <div v-if="canSend" class="deposit">
+      <div v-if="canSend || canPayWebpay" class="deposit">
         <span>{{ t('Anticipo requerido', 'Required deposit') }}</span>
         <strong>{{ money(reservation.amount_due_now) }}</strong>
       </div>
 
-      <div v-if="isBankTransfer && pending && !expired" class="countdown">
+      <div v-if="pending && !expired && reservation.expires_at" class="countdown">
         <span>
           {{ t('Tiempo restante de reserva', 'Booking time remaining') }}
         </span>
@@ -425,6 +463,16 @@ onBeforeUnmount(() => {
           'Your booking has expired. Contact our team before making a payment.'
         ) }}
       </p>
+
+      <template v-if="isWebpay">
+        <h3>Webpay Plus</h3>
+        <p class="warning">{{ t('Ambiente de pruebas. No utilices tarjetas reales.', 'Test environment. Do not use real cards.') }}</p>
+        <p v-if="record?.reconciliation_required" class="warning">{{ t('El pago requiere revisión. No intentes pagar nuevamente.', 'Payment requires review. Do not try to pay again.') }}</p>
+        <button v-if="canPayWebpay" type="button" class="refresh" :disabled="paying" @click="webpayAction('start')">
+          {{ paying ? t('Procesando...', 'Processing...') : t('Continuar a Webpay', 'Continue to Webpay') }}
+        </button>
+        <p v-if="paymentError" class="warning" role="alert">{{ t('No pudimos continuar con Webpay. Tu reserva está guardada; actualiza el estado antes de continuar el pago.', 'Unable to continue with Webpay. Your booking is saved; refresh its status before continuing payment.') }}</p>
+      </template>
 
       <template v-if="canSend">
 
@@ -475,17 +523,17 @@ onBeforeUnmount(() => {
 
       </template>
 
-      <p v-if="!demo && pending && !expired && !canSend && !record?.payment.receipt_received" class="warning">
+      <p v-if="!demo && isBankTransfer && pending && !expired && !canSend && !record?.payment.receipt_received" class="warning">
         {{ t('No hay instrucciones de pago vigentes disponibles. Contacta al equipo antes de transferir.', 'Current payment instructions are unavailable. Contact us before paying.') }}
       </p>
 
       <button
         type="button"
         class="refresh"
-        :disabled="loading"
-        @click="refresh"
+        :disabled="loading || paying"
+        @click="isWebpay && pending && record?.payment.status === 'pending' ? webpayAction('refresh') : refresh()"
       >
-        {{ loading
+        {{ loading || paying
           ? t('Actualizando...', 'Refreshing...')
           : t('Actualizar estado de mi reserva', 'Refresh booking status') }}
       </button>
@@ -494,7 +542,7 @@ onBeforeUnmount(() => {
         v-if="!standalone && allowNew !== false"
         type="button"
         class="new-booking"
-        :disabled="loading || failed"
+        :disabled="loading || failed || paying"
         @click="startNewBooking"
       >
         + {{ t('Realizar otra reserva', 'Make another booking') }}

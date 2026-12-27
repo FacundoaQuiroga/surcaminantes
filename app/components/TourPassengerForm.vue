@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { startWebpayCheckout } from '~/utils/webpayCheckout'
 import PhoneCountrySelect from '~/components/PhoneCountrySelect.vue'
 import {
   getCountries,
@@ -135,7 +136,7 @@ const passengers = reactive(
   Array.from({ length: props.guests }, () => ({
     first_name: '',
     last_name: '',
-    document_type: 'passport',
+    document_type: 'rut',
     document_number: '',
     age: null as number | null
   }))
@@ -155,6 +156,7 @@ interface ReservationResult {
 
 const reservation = ref<ReservationResult | null>(null)
 const submitting = ref(false)
+let checkoutActive = true
 const errorCode = ref('')
 let attempt: { body: string } | null = null
 
@@ -176,6 +178,9 @@ onMounted(() => {
 })
 
 const locked = ref(false)
+const paymentMethod = ref<'bank_transfer' | 'webpay_plus' | null>(null)
+// This first stage allows Webpay only in the local development site.
+const webpayAvailable = computed(() => import.meta.dev && bookingLive.value && props.experience.webpay_available === true)
 
 const demoEnabled = computed(() =>
   import.meta.dev &&
@@ -278,7 +283,8 @@ async function createBooking() {
   if (
     submitting.value ||
     reservation.value ||
-    !bookingEnabled.value
+    !bookingEnabled.value ||
+    (!attempt && webpayAvailable.value && !paymentMethod.value)
   ) return
 
   errorCode.value = ''
@@ -323,6 +329,7 @@ async function createBooking() {
         guest_email: guestEmail.value.trim(),
         guest_phone: internationalPhone,
         guests: props.guests,
+        ...(webpayAvailable.value && paymentMethod.value === 'webpay_plus' ? { payment_method: 'webpay_plus' } : {}),
         passengers: passengers.map(person => ({
           first_name: person.first_name.trim(),
           last_name: person.last_name.trim(),
@@ -454,9 +461,23 @@ async function createBooking() {
       sessionStorage.removeItem(intentKey)
     }
 
-    window.dispatchEvent(
-      new Event('sc-booking-created')
-    )
+    // The reservation and private recovery session are already persisted by
+    // the server. Start Webpay before notifying the parent (which unmounts
+    // this form). If the gateway is unreachable, retain the existing booking.
+    let paymentStartFailed = false
+    if (checkoutActive && import.meta.dev && bookingLive.value &&
+        JSON.parse(attempt.body).payment_method === 'webpay_plus' &&
+        created.status === 'pending') {
+      try {
+        await startWebpayCheckout(props.experience.id, Number(created.id), { shouldNavigate: () => checkoutActive })
+      } catch {
+        paymentStartFailed = true
+      }
+    }
+
+    window.dispatchEvent(new CustomEvent('sc-booking-created', {
+      detail: { experienceId: props.experience.id, reservationId: Number(created.id), paymentStartFailed }
+    }))
   } catch {
     errorCode.value = 'network'
   } finally {
@@ -634,7 +655,10 @@ watch(
 )
 
 onMounted(restoreDraft)
-onBeforeUnmount(persistDraft)
+onBeforeUnmount(() => {
+  checkoutActive = false
+  persistDraft()
+})
 
 
 const rutTouched = reactive(new Set<number>())
@@ -920,6 +944,22 @@ function updatePassengerDocument(
 
         </fieldset>
 
+        <fieldset v-if="webpayAvailable" :disabled="locked" class="payment-choice">
+          <legend>{{ t('Medio de pago', 'Payment method') }}</legend>
+          <div class="payment-options" :class="{ 'has-selection': paymentMethod !== null }">
+            <label class="payment-option" :class="{ selected: paymentMethod === 'bank_transfer' }">
+              <input v-model="paymentMethod" name="payment-method" type="radio" value="bank_transfer" required>
+              <span class="payment-option-name">{{ t('Transferencia bancaria', 'Bank transfer') }}</span>
+              <span class="payment-option-detail">{{ t('Datos bancarios y comprobante', 'Bank details and receipt') }}</span>
+            </label>
+            <label class="payment-option" :class="{ selected: paymentMethod === 'webpay_plus' }">
+              <input v-model="paymentMethod" name="payment-method" type="radio" value="webpay_plus" required>
+              <span class="payment-option-name">Webpay Plus</span>
+              <span class="payment-option-detail">{{ t('Débito o crédito · Prueba', 'Debit or credit · Test') }}</span>
+            </label>
+          </div>
+          <p v-if="paymentMethod === 'webpay_plus'" class="notice">{{ t('Ambiente de integración: no uses tarjetas reales.', 'Test environment: do not use real cards.') }}</p>
+        </fieldset>
         <p v-if="errorCode" class="error" role="alert">
           {{ errorMessage }}
         </p>
@@ -927,14 +967,15 @@ function updatePassengerDocument(
         <button
           class="primary"
           type="submit"
-          :disabled="submitting || !bookingEnabled || errorCode === '409'"
+          :disabled="submitting || !bookingEnabled || errorCode === '409' || (webpayAvailable && !paymentMethod)"
         >
           {{
             submitting
               ? t('Procesando...', 'Processing...')
               : locked
                 ? t('Reintentar envío', 'Retry submission')
-                : demoEnabled ? t('Crear reserva de prueba', 'Create test booking') : t('Crear reserva', 'Create booking')
+                : webpayAvailable ? t('Pagar ahora', 'Pay now')
+                  : demoEnabled ? t('Crear reserva de prueba', 'Create test booking') : t('Crear reserva', 'Create booking')
           }}
         </button>
 
@@ -1232,4 +1273,26 @@ small {
   font-weight: 500;
   line-height: 1.5;
 }
+.payment-choice { margin: 24px 0 4px; }
+.payment-choice legend { font-weight: 800; font-size: 15px; margin-bottom: 12px; }
+.payment-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.payment-choice .payment-option {
+  position: relative; display: grid; grid-template-rows: auto auto 1fr;
+  align-content: start; gap: 6px; min-width: 0; min-height: 112px;
+  padding: 12px; margin: 0; border: 1px solid #d8c6a9;
+  border-radius: 10px; background: #fffdf8; cursor: pointer;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.payment-choice .payment-option input {
+  appearance: auto; width: 16px; height: 16px; min-height: 0;
+  padding: 0; margin: 0 0 4px; accent-color: #98621b;
+}
+.payment-option-name { font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.payment-option-detail { font-size: 11px; font-weight: 500; line-height: 1.4; }
+.has-selection .payment-option:not(.selected) { background: #efefed; border-color: #deded8; color: #666; }
+.payment-choice .payment-option.selected { background: #fff4d8; border-color: #b67b18; box-shadow: 0 0 0 1px #b67b18; }
+.payment-choice .payment-option:focus-within { outline: 2px solid #95611e; outline-offset: 3px; }
+.payment-choice:not(:disabled) .payment-option:hover { border-color: #b67b18; }
+.payment-choice:disabled .payment-option { cursor: default; }
+@media (max-width: 350px) { .payment-options { grid-template-columns: 1fr; } }
 </style>

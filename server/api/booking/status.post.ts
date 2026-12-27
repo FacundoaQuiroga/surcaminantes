@@ -39,7 +39,9 @@ export default defineEventHandler(async (event) => {
         receipt_received: payment.receipt_received === true, funds_verified: payment.funds_verified === true
       },
       bank_transfer: bank,
-      can_transfer: bank !== null
+      can_transfer: bank !== null,
+      can_pay_online: data.can_pay_online === true,
+      reconciliation_required: payment.reconciliation_required === true
     }
   }
 })

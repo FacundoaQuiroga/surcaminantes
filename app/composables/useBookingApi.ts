@@ -5,6 +5,7 @@ export interface BookingExperience {
   deposit_percentage: number
   currency: string
   price_from: string | null
+  webpay_available?: boolean
 }
 
 export interface BookingDeparture {
