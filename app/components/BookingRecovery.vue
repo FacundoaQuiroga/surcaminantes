@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { startWebpayCheckout } from '~/utils/webpayCheckout'
+import { canStartWebpayPayment } from '~/utils/webpayRecovery'
 const props = defineProps<{
   enabled: boolean
   experienceId: number
@@ -53,6 +54,8 @@ interface BookingStatus {
     amount: number | string
     receipt_received: boolean
     funds_verified: boolean
+    retry_available?: boolean
+    attempt_in_progress?: boolean
   }
 }
 
@@ -155,8 +158,35 @@ const expired = computed(() =>
 const isWebpay = computed(() => record.value?.payment.method === 'webpay_plus')
 const paying = ref(false)
 const paymentError = ref(false)
-const canPayWebpay = computed(() => import.meta.dev && isWebpay.value && pending.value && !expired.value &&
-  !failed.value && !record.value?.reconciliation_required && record.value?.can_pay_online === true && record.value.payment.status === 'pending')
+const canPayWebpay = computed(() =>
+  import.meta.dev &&
+  isWebpay.value &&
+  pending.value &&
+  !expired.value &&
+  !loading.value &&
+  !failed.value &&
+  !record.value?.reconciliation_required &&
+  canStartWebpayPayment(
+    record.value?.payment,
+    record.value?.can_pay_online
+  )
+)
+
+const webpayRetryAvailable = computed(() =>
+  canPayWebpay.value &&
+  record.value?.payment.retry_available === true
+)
+
+const webpayAttemptInProgress = computed(() =>
+  isWebpay.value &&
+  pending.value &&
+  !expired.value &&
+  record.value?.payment.attempt_in_progress === true
+)
+
+const cancelled = computed(() =>
+  reservation.value?.status === 'cancelled'
+)
 
 async function webpayAction(action: 'start' | 'refresh') {
   if (!import.meta.dev || !reservation.value || paying.value) return
@@ -174,7 +204,7 @@ async function webpayAction(action: 'start' | 'refresh') {
     }
   } catch {
     paymentError.value = true
-    if (action === 'refresh') await refresh()
+    await refresh()
   } finally {
     paying.value = false
   }
@@ -430,7 +460,11 @@ onBeforeUnmount(() => {
         </div>
         <div>
           <dt>{{ t('Saldo pendiente', 'Outstanding balance') }}</dt>
-          <dd>{{ money(reservation.balance_due) }}</dd>
+          <dd>{{
+            cancelled || expired
+              ? t('No aplica', 'Not applicable')
+              : money(reservation.balance_due)
+          }}</dd>
         </div>
       </dl>
 
@@ -459,17 +493,81 @@ onBeforeUnmount(() => {
 
       <p v-if="expired" class="warning">
         {{ t(
-          'El plazo de reserva ha vencido. Contacta a nuestro equipo antes de realizar cualquier pago.',
-          'Your booking has expired. Contact our team before making a payment.'
+          'El plazo de tu reserva ha vencido y el cupo ya no está retenido. Consulta la disponibilidad antes de reservar nuevamente.',
+          'Your booking has expired and your spot is no longer held. Check availability before making another booking.'
+        ) }}
+      </p>
+
+      <p v-if="cancelled" class="warning" role="status">
+        {{ t(
+          'Esta reserva está cancelada. No debes realizar nuevos pagos para esta reserva.',
+          'This booking has been cancelled. Do not make any further payments for this booking.'
         ) }}
       </p>
 
       <template v-if="isWebpay">
         <h3>Webpay Plus</h3>
+
+        <p
+          v-if="expired && record?.payment.status === 'pending'"
+          class="warning"
+          role="status"
+        >
+          {{ t(
+            'Tu intento anterior de pago aún no tiene un resultado definitivo. Si ingresaste los datos de tu tarjeta, actualiza el estado y contacta a nuestro equipo antes de realizar otro pago.',
+            'Your previous payment attempt has no definitive result yet. If you entered your card details, refresh the status and contact our team before making another payment.'
+          ) }}
+        </p>
+
         <p class="warning">{{ t('Ambiente de pruebas. No utilices tarjetas reales.', 'Test environment. Do not use real cards.') }}</p>
         <p v-if="record?.reconciliation_required" class="warning">{{ t('El pago requiere revisión. No intentes pagar nuevamente.', 'Payment requires review. Do not try to pay again.') }}</p>
-        <button v-if="canPayWebpay" type="button" class="refresh" :disabled="paying" @click="webpayAction('start')">
-          {{ paying ? t('Procesando...', 'Processing...') : t('Continuar a Webpay', 'Continue to Webpay') }}
+        <p
+          v-if="webpayAttemptInProgress && !record?.reconciliation_required"
+          class="warning"
+          role="status"
+        >
+          {{ t(
+            'Existe un intento de pago pendiente de verificación. Actualiza el estado de tu reserva antes de intentar pagar nuevamente.',
+            'A payment attempt is awaiting verification. Refresh your booking status before attempting another payment.'
+          ) }}
+        </p>
+
+        <p
+          v-if="webpayRetryAvailable"
+          class="warning"
+          role="status"
+        >
+          {{ t(
+            'Tu intento anterior terminó sin un pago autorizado. Puedes intentar nuevamente conservando tu reserva.',
+            'Your previous attempt ended without an authorized payment. You can try again without creating another booking.'
+          ) }}
+        </p>
+
+        <p
+          v-if="pending && !expired && !loading && !failed && !canPayWebpay && !webpayAttemptInProgress && !record?.reconciliation_required"
+          class="warning"
+          role="status"
+        >
+          {{ t(
+            'El pago no está disponible en este momento. Actualiza el estado de tu reserva o contacta a nuestro equipo.',
+            'Payment is currently unavailable. Refresh your booking status or contact our team.'
+          ) }}
+        </p>
+
+        <button
+          v-if="canPayWebpay"
+          type="button"
+          class="refresh"
+          :disabled="paying"
+          @click="webpayAction('start')"
+        >
+          {{
+            paying
+              ? t('Procesando...', 'Processing...')
+              : webpayRetryAvailable
+                ? t('Volver a intentar el pago', 'Retry payment')
+                : t('Continuar a Webpay', 'Continue to Webpay')
+          }}
         </button>
         <p v-if="paymentError" class="warning" role="alert">{{ t('No pudimos continuar con Webpay. Tu reserva está guardada; actualiza el estado antes de continuar el pago.', 'Unable to continue with Webpay. Your booking is saved; refresh its status before continuing payment.') }}</p>
       </template>
