@@ -36,7 +36,10 @@ export default defineEventHandler(async (event) => {
       },
       payment: {
         method: payment.method, status: payment.status, amount: payment.amount,
-        receipt_received: payment.receipt_received === true, funds_verified: payment.funds_verified === true
+        receipt_received: payment.receipt_received === true,
+        funds_verified: payment.funds_verified === true,
+        retry_available: payment.retry_available === true,
+        attempt_in_progress: payment.attempt_in_progress === true
       },
       bank_transfer: bank,
       can_transfer: bank !== null,
