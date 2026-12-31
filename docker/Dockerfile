@@ -15,5 +15,7 @@ ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=80
 COPY --from=build /app/.output/ ./.output/
+# Static files must be readable even when the source was extracted with umask 077.
+RUN chmod -R a+rX,go-w /app/.output/public
 EXPOSE 80
 CMD ["node", ".output/server/index.mjs"]
