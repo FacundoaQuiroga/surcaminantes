@@ -1,9 +1,26 @@
+import {
+  webpayCheckoutAllowed,
+  webpayEnvironment,
+  validWebpayRedirect
+} from '../../../app/utils/webpayPolicy.ts'
+
 import { bookingBody, liveContext, getBookingSession, readBookings, engineRequest } from '../../utils/liveBooking'
 
 export default defineEventHandler(async (event) => {
-  if (!import.meta.dev) throw createError({ statusCode: 404 })
   const context = liveContext(event)
   const body = await bookingBody(event)
+  const config = useRuntimeConfig(event)
+
+  if (body.action === 'start' && (
+    !webpayCheckoutAllowed(
+      import.meta.dev,
+      config.public.bookingWebpayEnabled,
+      context.slug
+    ) ||
+    String(config.public.bookingEnabled) !== 'true'
+  )) {
+    throw createError({ statusCode: 404 })
+  }
   const session = getBookingSession(event)
   const experience = Number(body.experienceId)
   const reservation = Number(body.reservationId)
@@ -16,8 +33,11 @@ export default defineEventHandler(async (event) => {
     method: 'POST', headers: { Authorization: `Bearer ${stored.token}` }
   })
   if (body.action === 'refresh') return { data: {} }
-  if (data?.url !== 'https://webpay3gint.transbank.cl/webpayserver/initTransaction' ||
-      data.method !== 'POST' || typeof data.fields?.token_ws !== 'string' ||
-      !/^[a-zA-Z0-9_-]{1,128}$/.test(data.fields.token_ws)) throw createError({ statusCode: 502 })
+  if (!validWebpayRedirect(
+    data,
+    webpayEnvironment(import.meta.dev)
+  )) {
+    throw createError({ statusCode: 502 })
+  }
   return { data: { url: data.url, method: 'POST', fields: { token_ws: data.fields.token_ws } } }
 })

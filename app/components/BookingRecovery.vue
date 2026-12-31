@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { startWebpayCheckout } from '~/utils/webpayCheckout'
+import {
+  webpayCheckoutAllowed,
+  webpayEnvironment
+} from '~/utils/webpayPolicy'
 import { canStartWebpayPayment } from '~/utils/webpayRecovery'
 const props = defineProps<{
   enabled: boolean
@@ -16,6 +20,18 @@ const lang = useState<'es' | 'en'>(
 )
 
 const config = useRuntimeConfig()
+
+const webpaySandbox = import.meta.dev
+const webpayMode = webpayEnvironment(webpaySandbox)
+
+const webpayEnabled = computed(() =>
+  webpayCheckoutAllowed(
+    webpaySandbox,
+    config.public.bookingWebpayEnabled,
+    config.public.bookingCompanySlug
+  ) &&
+  String(config.public.bookingEnabled) === 'true'
+)
 const demo = config.public.bookingCompanySlug === 'empresa-demo'
 const bookingNamespace = demo ? 'sc-demo' : 'sc-live'
 const statusEndpoint = demo ? '/api/booking-demo/status' : '/api/booking/status'
@@ -159,7 +175,7 @@ const isWebpay = computed(() => record.value?.payment.method === 'webpay_plus')
 const paying = ref(false)
 const paymentError = ref(false)
 const canPayWebpay = computed(() =>
-  import.meta.dev &&
+  webpayEnabled.value &&
   isWebpay.value &&
   pending.value &&
   !expired.value &&
@@ -189,13 +205,16 @@ const cancelled = computed(() =>
 )
 
 async function webpayAction(action: 'start' | 'refresh') {
-  if (!import.meta.dev || !reservation.value || paying.value) return
+  if (demo || !isWebpay.value || !reservation.value || paying.value) return
   paying.value = true
   paymentError.value = false
   try {
     if (action === 'start') {
       if (!canPayWebpay.value) return
-      await startWebpayCheckout(props.experienceId, reservation.value.id, { shouldNavigate: () => recoveryActive })
+      await startWebpayCheckout(props.experienceId, reservation.value.id, {
+        environment: webpayMode,
+        shouldNavigate: () => recoveryActive
+      })
     } else {
       await $fetch('/api/booking/webpay', {
         method: 'POST', body: { action, experienceId: props.experienceId, reservationId: reservation.value.id }
@@ -519,7 +538,7 @@ onBeforeUnmount(() => {
           ) }}
         </p>
 
-        <p class="warning">{{ t('Ambiente de pruebas. No utilices tarjetas reales.', 'Test environment. Do not use real cards.') }}</p>
+        <p v-if="webpaySandbox" class="warning">{{ t('Ambiente de pruebas. No utilices tarjetas reales.', 'Test environment. Do not use real cards.') }}</p>
         <p v-if="record?.reconciliation_required" class="warning">{{ t('El pago requiere revisión. No intentes pagar nuevamente.', 'Payment requires review. Do not try to pay again.') }}</p>
         <p
           v-if="webpayAttemptInProgress && !record?.reconciliation_required"

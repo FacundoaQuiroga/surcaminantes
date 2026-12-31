@@ -1,5 +1,12 @@
 <script setup lang="ts">
-if (!import.meta.dev) throw createError({ statusCode: 404 })
+const config = useRuntimeConfig()
+
+if (
+  !import.meta.dev &&
+  config.public.bookingCompanySlug !== 'sur-caminantes'
+) {
+  throw createError({ statusCode: 404 })
+}
 const route = useRoute()
 const experience = Number(route.query.experience)
 const reservation = Number(route.query.reservation)

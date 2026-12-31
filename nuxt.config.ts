@@ -8,6 +8,7 @@ export default defineNuxtConfig({
       bookingApiBase: '',
       bookingCompanySlug: '',
       bookingEnabled: 'false',
+      bookingWebpayEnabled: 'false',
       bookingExperienceLinks: '{}',
       webContentEnabled: 'false',
     },

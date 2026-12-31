@@ -1,3 +1,7 @@
+import {
+  webpayCheckoutAllowed
+} from '../../../app/utils/webpayPolicy.ts'
+
 import { bookingBody, liveContext, getBookingSession, makeSession, fingerprint, prepareStorage, idempotencyKey, engineRequest, saveBooking } from '../../utils/liveBooking'
 
 export default defineEventHandler(async (event) => {
@@ -17,6 +21,18 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 409 })
   }
   const payload = body.payload
+  const config = useRuntimeConfig(event)
+
+  if (
+    payload?.payment_method === 'webpay_plus' &&
+    !webpayCheckoutAllowed(
+      import.meta.dev,
+      config.public.bookingWebpayEnabled,
+      context.slug
+    )
+  ) {
+    throw createError({ statusCode: 422 })
+  }
   const key = idempotencyKey(session, payload?.tour_departure_id, body.intent)
   await prepareStorage(session, context.slug).catch(() => { throw createError({ statusCode: 503 }) })
   const data = await engineRequest(context, '/tour-reservations', {

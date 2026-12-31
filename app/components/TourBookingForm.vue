@@ -374,7 +374,10 @@ onBeforeUnmount(() => {
                 ) }} →
               </button>
 
-<BookingTrustDetails :whatsapp-href="whatsappHref" />
+<BookingTrustDetails
+      :whatsapp-href="whatsappHref"
+      :webpay-available="experience.webpay_available === true"
+    />
 
 
     </template>

@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import { startWebpayCheckout } from '~/utils/webpayCheckout'
+import {
+  webpayCheckoutAllowed,
+  webpayEnvironment
+} from '~/utils/webpayPolicy'
 import PhoneCountrySelect from '~/components/PhoneCountrySelect.vue'
 import {
   getCountries,
@@ -179,8 +183,23 @@ onMounted(() => {
 
 const locked = ref(false)
 const paymentMethod = ref<'bank_transfer' | 'webpay_plus' | null>(null)
-// This first stage allows Webpay only in the local development site.
-const webpayAvailable = computed(() => import.meta.dev && bookingLive.value && props.experience.webpay_available === true)
+const webpaySandbox = import.meta.dev
+
+const webpayMode = webpayEnvironment(webpaySandbox)
+
+const webpayEnabled = computed(() =>
+  webpayCheckoutAllowed(
+    webpaySandbox,
+    config.public.bookingWebpayEnabled,
+    config.public.bookingCompanySlug
+  )
+)
+
+const webpayAvailable = computed(() =>
+  webpayEnabled.value &&
+  bookingLive.value &&
+  props.experience.webpay_available === true
+)
 
 const demoEnabled = computed(() =>
   import.meta.dev &&
@@ -465,11 +484,14 @@ async function createBooking() {
     // the server. Start Webpay before notifying the parent (which unmounts
     // this form). If the gateway is unreachable, retain the existing booking.
     let paymentStartFailed = false
-    if (checkoutActive && import.meta.dev && bookingLive.value &&
+    if (checkoutActive && webpayEnabled.value && bookingLive.value &&
         JSON.parse(attempt.body).payment_method === 'webpay_plus' &&
         created.status === 'pending') {
       try {
-        await startWebpayCheckout(props.experience.id, Number(created.id), { shouldNavigate: () => checkoutActive })
+        await startWebpayCheckout(props.experience.id, Number(created.id), {
+          environment: webpayMode,
+          shouldNavigate: () => checkoutActive
+        })
       } catch {
         paymentStartFailed = true
       }
@@ -955,10 +977,12 @@ function updatePassengerDocument(
             <label class="payment-option" :class="{ selected: paymentMethod === 'webpay_plus' }">
               <input v-model="paymentMethod" name="payment-method" type="radio" value="webpay_plus" required>
               <span class="payment-option-name">Webpay Plus</span>
-              <span class="payment-option-detail">{{ t('Débito o crédito · Prueba', 'Debit or credit · Test') }}</span>
+              <span class="payment-option-detail">{{ webpaySandbox
+                  ? t('Débito o crédito · Prueba', 'Debit or credit · Test')
+                  : t('Tarjetas de débito y crédito', 'Debit and credit cards') }}</span>
             </label>
           </div>
-          <p v-if="paymentMethod === 'webpay_plus'" class="notice">{{ t('Ambiente de integración: no uses tarjetas reales.', 'Test environment: do not use real cards.') }}</p>
+          <p v-if="webpaySandbox && paymentMethod === 'webpay_plus'" class="notice">{{ t('Ambiente de integración: no uses tarjetas reales.', 'Test environment: do not use real cards.') }}</p>
         </fieldset>
         <p v-if="errorCode" class="error" role="alert">
           {{ errorMessage }}

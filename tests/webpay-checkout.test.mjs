@@ -63,3 +63,51 @@ test('rejects invalid booking before requesting the gateway', async () => {
   await assert.rejects(startWebpayCheckout(5, 0, f))
   assert.deepEqual(f.calls, [])
 })
+
+
+test('production checkout accepts only the production gateway', async () => {
+  const productionUrl =
+    'https://webpay3g.transbank.cl/webpayserver/initTransaction'
+
+  const f = fixture({
+    ...valid,
+    url: productionUrl
+  })
+
+  await startWebpayCheckout(5, 12, {
+    ...f,
+    environment: 'production'
+  })
+
+  assert.equal(f.form.action, productionUrl)
+  assert.deepEqual(f.calls, ['request', 'append', 'submit'])
+})
+
+test('production checkout rejects the integration gateway', async () => {
+  const f = fixture()
+
+  await assert.rejects(
+    startWebpayCheckout(5, 12, {
+      ...f,
+      environment: 'production'
+    })
+  )
+
+  assert.deepEqual(f.calls, ['request'])
+})
+
+test('production checkout rejects a foreign origin', async () => {
+  const f = fixture({
+    ...valid,
+    url: 'https://example.test/payment'
+  })
+
+  await assert.rejects(
+    startWebpayCheckout(5, 12, {
+      ...f,
+      environment: 'production'
+    })
+  )
+
+  assert.deepEqual(f.calls, ['request'])
+})

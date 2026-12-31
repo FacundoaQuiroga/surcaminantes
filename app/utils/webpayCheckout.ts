@@ -1,8 +1,18 @@
-// The token is sent only to Transbank's integration form, never stored locally.
+import {
+  validWebpayRedirect,
+  type WebpayEnvironment
+} from './webpayPolicy.ts'
+
+// The token is sent only to the expected Transbank environment.
 export async function startWebpayCheckout(
   experienceId: number,
   reservationId: number,
-  options: { request?: typeof fetch, page?: Document, shouldNavigate?: () => boolean } = {}
+  options: {
+    request?: typeof fetch
+    page?: Document
+    shouldNavigate?: () => boolean
+    environment?: WebpayEnvironment
+  } = {}
 ): Promise<void> {
   if (![experienceId, reservationId].every(id => Number.isSafeInteger(id) && id > 0)) {
     throw new Error('Invalid booking identifiers')
@@ -21,9 +31,10 @@ export async function startWebpayCheckout(
   if (!response.ok) throw new Error('Webpay unavailable')
 
   const { data } = await response.json()
-  if (data?.url !== 'https://webpay3gint.transbank.cl/webpayserver/initTransaction' ||
-      data.method !== 'POST' || typeof data.fields?.token_ws !== 'string' ||
-      !/^[a-zA-Z0-9_-]{1,128}$/.test(data.fields.token_ws)) {
+  if (!validWebpayRedirect(
+    data,
+    options.environment ?? 'integration'
+  )) {
     throw new Error('Invalid payment redirect')
   }
 

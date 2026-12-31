@@ -8,6 +8,19 @@ import { pathToFileURL } from 'node:url'
 
 test('live proxy is gated, idempotent, session scoped, and does not expose tokens', async () => {
   const root = await mkdtemp(join(tmpdir(), 'sc-proxy-test-'))
+
+  // Include the shared Webpay policy in the isolated proxy fixture.
+  const webpayFixtureFs = await import('node:fs/promises')
+  const webpayFixturePath = await import('node:path')
+  const webpayFixtureDir = webpayFixturePath.join(
+    root, 'app', 'utils'
+  )
+  await webpayFixtureFs.mkdir(webpayFixtureDir, { recursive: true })
+  await webpayFixtureFs.copyFile(
+    new URL('../app/utils/webpayPolicy.ts', import.meta.url),
+    webpayFixturePath.join(webpayFixtureDir, 'webpayPolicy.ts')
+  )
+
   const originals = new Map()
   const set = (name, value) => { originals.set(name, globalThis[name]); globalThis[name] = value }
   try {

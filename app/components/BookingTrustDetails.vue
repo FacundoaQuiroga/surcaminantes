@@ -1,5 +1,10 @@
 <script setup lang="ts">
-defineProps<{ whatsappHref: string }>()
+import { webpayCheckoutAllowed } from '~/utils/webpayPolicy'
+
+const props = defineProps<{
+  whatsappHref: string
+  webpayAvailable?: boolean
+}>()
 
 const lang = useState<'es' | 'en'>(
   'site-language', () => 'es'
@@ -8,7 +13,23 @@ const lang = useState<'es' | 'en'>(
 const t = (es: string, en: string) =>
   lang.value === 'en' ? en : es
 
-const showWebpayPreview = import.meta.dev
+const config = useRuntimeConfig()
+
+const webpaySandbox = import.meta.dev
+
+const webpayAvailable = computed(() =>
+  props.webpayAvailable === true &&
+  String(config.public.bookingEnabled) === 'true' &&
+  webpayCheckoutAllowed(
+    webpaySandbox,
+    config.public.bookingWebpayEnabled,
+    config.public.bookingCompanySlug
+  )
+)
+
+const showWebpayPreview = computed(() =>
+  webpaySandbox || webpayAvailable.value
+)
 </script>
 
 <template>
@@ -35,7 +56,8 @@ const showWebpayPreview = import.meta.dev
         </div>
       </div>
 
-      <div v-if="showWebpayPreview" class="method future">
+      <div v-if="showWebpayPreview" class="method"
+        :class="{ future: !webpayAvailable }">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3" y="5" width="18" height="14" rx="2"/>
           <path d="M3 10h18M7 15h4"/>
@@ -44,8 +66,12 @@ const showWebpayPreview = import.meta.dev
         <div>
           <strong>Webpay</strong>
           <small>
-            {{ t('Próximamente · No habilitado',
-                 'Coming soon · Not available') }}
+            {{ webpayAvailable
+              ? (webpaySandbox
+                ? t('Ambiente de pruebas', 'Test environment')
+                : t('Débito y crédito', 'Debit and credit'))
+              : t('Próximamente · No habilitado',
+                  'Coming soon · Not available') }}
           </small>
         </div>
       </div>
